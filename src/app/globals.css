@@ -10,19 +10,21 @@
   --border: 220 13% 90%;
   --border-strong: 220 12% 82%;
   --fg: 222 28% 12%;
-  --fg-muted: 220 9% 40%;
-  --fg-subtle: 220 8% 54%;
-  --accent: 221 83% 53%;
+  /* Text tokens meet WCAG AA (4.5:1) on bg, bg-subtle, panel and accent-soft. */
+  --fg-muted: 220 9% 36%;
+  --fg-subtle: 220 8% 43%;
+  --accent: 221 83% 50%;
   --accent-fg: 0 0% 100%;
   --accent-soft: 214 100% 96%;
   --ring: 221 83% 53%;
   --brand: 217 80% 52%;
-  --critical: 350 78% 50%;
-  --high: 18 90% 50%;
-  --medium: 38 92% 45%;
-  --low: 199 80% 42%;
-  --info: 220 9% 50%;
-  --ok: 152 60% 36%;
+  /* Severity tokens are also used as text on their own 10% tints: AA contrast in light mode. */
+  --critical: 350 78% 42%;
+  --high: 18 90% 36%;
+  --medium: 38 92% 28%;
+  --low: 199 80% 32%;
+  --info: 220 9% 42%;
+  --ok: 152 60% 28%;
   --shadow: 220 30% 20%;
 }
 .dark {
@@ -34,7 +36,7 @@
   --border-strong: 228 11% 25%;
   --fg: 220 20% 94%;
   --fg-muted: 220 10% 66%;
-  --fg-subtle: 220 8% 52%;
+  --fg-subtle: 220 8% 58%;
   --accent: 215 90% 68%;
   --accent-fg: 228 30% 8%;
   --accent-soft: 217 45% 17%;

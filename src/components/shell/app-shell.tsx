@@ -34,7 +34,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
         const isActive = active?.id === area.id;
         return (
           <div key={area.id}>
-            <Link href={area.href} aria-current={isActive ? "page" : undefined}
+            <Link href={area.href} aria-current={isActive ? "page" : undefined} data-testid={`nav-area-${area.id}`}
               className={cn("flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors", isActive ? "text-fg" : "text-fg-muted hover:bg-bg-subtle hover:text-fg")}>
               <area.icon className={cn("size-4", isActive && "text-accent")} />{area.label}
             </Link>
@@ -86,7 +86,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
         )}
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-border bg-bg/80 px-3 backdrop-blur sm:px-5">
-            <button aria-label="Open navigation" onClick={() => setMobileOpen(true)} className="rounded-md p-1.5 hover:bg-bg-subtle lg:hidden"><Menu className="size-5" /></button>
+            <button aria-label="Open navigation" data-testid="open-navigation" onClick={() => setMobileOpen(true)} className="rounded-md p-1.5 hover:bg-bg-subtle lg:hidden"><Menu className="size-5" /></button>
             <button onClick={() => setPaletteOpen(true)} data-testid="global-search"
               className="flex h-8 w-full max-w-md items-center gap-2 rounded-md border border-border bg-panel px-2.5 text-sm text-fg-subtle hover:border-border-strong cursor-pointer">
               <Search className="size-3.5" /><span className="flex-1 text-left">Search estate, findings, controls…</span>

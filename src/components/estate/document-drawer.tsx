@@ -70,7 +70,7 @@ export function DocumentDrawer({ documentId, onClose, onSelectEntity }: { docume
                 <TabsTrigger value="segments">Segments <span className="ml-1 text-fg-subtle">{d.segments.total}</span></TabsTrigger>
                 <TabsTrigger value="claims">Claims <span className="ml-1 text-fg-subtle">{d.claims.length}</span></TabsTrigger>
                 <TabsTrigger value="entities">Entities <span className="ml-1 text-fg-subtle">{d.entities.length}</span></TabsTrigger>
-                <TabsTrigger value="versions">Versions <span className="ml-1 text-fg-subtle">{d.versions.length}</span></TabsTrigger>
+                <TabsTrigger value="versions" data-testid="tab-versions">Versions <span className="ml-1 text-fg-subtle">{d.versions.length}</span></TabsTrigger>
               </TabsList>
               <TabsContent value="segments">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -134,7 +134,7 @@ export function DocumentDrawer({ documentId, onClose, onSelectEntity }: { docume
               <TabsContent value="versions">
                 <ol className="relative ml-2 border-l border-border">
                   {d.versions.map((v) => (
-                    <li key={v.id} className="mb-4 ml-4">
+                    <li key={v.id} className="mb-4 ml-4" data-testid="document-version" data-current={v.id === doc.currentVersionId || undefined}>
                       <span className={cn("absolute -left-[5px] mt-1.5 size-2.5 rounded-full border-2 border-panel", v.id === doc.currentVersionId ? "bg-accent" : "bg-fg-subtle")} />
                       <div className="flex flex-wrap items-center gap-2 text-sm">
                         <span className="font-medium">Version {v.versionNo}</span>{v.id === doc.currentVersionId && <Badge tone="accent">Current</Badge>}

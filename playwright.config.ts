@@ -15,8 +15,9 @@ export default defineConfig({
   globalTeardown: "./tests/e2e/global-teardown.ts",
   use: { baseURL: `http://localhost:${PORT}`, trace: "off", screenshot: "only-on-failure" },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /responsive\.spec\.ts/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } }, testIgnore: /responsive\.spec\.ts/ },
+    // Runs after the desktop project so the estate is already built (journey) and screenshots show real data.
+    { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /responsive\.spec\.ts/, dependencies: ["desktop"] },
   ],
   webServer: {
     command: `npx next build && npx next start -p ${PORT}`,

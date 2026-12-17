@@ -94,8 +94,8 @@ export function BuildIntelligence() {
         </TabsList>
 
         <TabsContent value="build">
-          <div className="grid gap-4 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <div className="min-w-0 space-y-4 lg:col-span-4">
               <Card>
                 <CardHeader title="Evidence location" description="Authorized folders only. Files are read, never modified." />
                 <div className="space-y-3 p-4">
@@ -140,7 +140,7 @@ export function BuildIntelligence() {
               <RunHistory runs={runList} loading={runs.loading && !runs.data} error={runs.error} onRetry={runs.reload} selected={activeRunId} onSelect={(id) => setRunParam(id)} />
             </div>
 
-            <div className="space-y-4 lg:col-span-8">
+            <div className="min-w-0 space-y-4 lg:col-span-8">
               {!activeRunId ? (
                 <Card><EmptyState icon={Workflow} title="No builds yet" description="Choose an evidence location and start a build. You'll see each stage, every document and all 14 intelligence capabilities as they run." /></Card>
               ) : detail.error && !d ? <ErrorState message={detail.error} onRetry={detail.reload} /> : !d ? <Skeleton className="h-[520px]" /> : (
@@ -206,7 +206,7 @@ function RunOutcome({ d, reviewCount, onReview }: { d: RunDetail; reviewCount: n
           </div>
           {(s === "completed" || s === "partial") && (
             <div className="flex flex-wrap gap-2">
-              <Button variant="primary" size="sm" onClick={onReview} data-testid="go-review"><GitMerge />Review discoveries{reviewCount > 0 && <Badge className="ml-0.5 border-white/30 bg-white/20 text-current">{reviewCount}</Badge>}</Button>
+              <Button variant="primary" size="sm" onClick={onReview} data-testid="go-review"><GitMerge />Review discoveries{reviewCount > 0 && <Badge className="ml-0.5 border-transparent bg-accent-fg text-accent">{reviewCount}</Badge>}</Button>
               <Button asChild size="sm"><Link href="/overview">Command Center<ArrowRight /></Link></Button>
             </div>
           )}

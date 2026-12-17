@@ -42,7 +42,7 @@ export function LeadershipView() {
             </CardBody>
           </Card>
 
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 [&>*]:min-w-0">
             {risk?.bars && (
               <Card><CardHeader title="Risk overview" description={risk.description} />
                 <CardBody><BarList title={risk.bars.title} items={risk.bars.items} /></CardBody></Card>
@@ -58,7 +58,7 @@ export function LeadershipView() {
           </div>
 
           {table("top_risks") && <Card><CardBody><ReportTableView table={table("top_risks")!} pageSize={5} /></CardBody></Card>}
-          <div className="grid gap-5 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-2 [&>*]:min-w-0">
             {table("frameworks") && <Card><CardBody><ReportTableView table={table("frameworks")!} pageSize={5} /></CardBody></Card>}
             {table("gap_types") && <Card><CardBody><ReportTableView table={table("gap_types")!} pageSize={5} /></CardBody></Card>}
           </div>

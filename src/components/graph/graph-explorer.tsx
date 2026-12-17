@@ -225,7 +225,7 @@ export function GraphExplorer() {
     <div className="-mx-3 -my-5 flex h-[calc(100dvh-3.5rem)] flex-col sm:-mx-6 sm:-my-6">
       {/* Toolbar */}
       <div className="relative z-20 flex flex-wrap items-center gap-2 border-b border-border bg-panel/80 px-3 py-2 backdrop-blur sm:px-4">
-        <div className="mr-1 hidden min-w-0 2xl:block">
+        <div className="mr-1 min-w-0 sr-only 2xl:not-sr-only">
           <h1 className="text-sm font-semibold leading-tight">Estate knowledge graph</h1>
           <p className="text-[11px] text-fg-subtle">{nodes.length.toLocaleString()} of {meta.totals?.entities.toLocaleString() ?? "…"} entities · {edges.length.toLocaleString()} relationships{meta.tookMs != null && ` · ${meta.tookMs} ms`}</p>
         </div>
