@@ -10,7 +10,7 @@ interface Neighbor { appId: string; id: string; type: string; name: string; relT
 /** Application-centric portfolio: BAID, owners, platform, environments, websites, repositories, findings and coverage. */
 export async function listApplications(workspaceId: string) {
   const apps = await q(`select e.id, e.key, e.name, e.attributes, e.verification_status, ${COVERED_SQL("e")} as covered
-                          from entities e where e.workspace_id = $1 and e.type = 'application' order by lower(e.name)`, [workspaceId]);
+                          from entities e where e.workspace_id = $1 and e.type = 'application' and e.verification_status <> 'stale' order by lower(e.name)`, [workspaceId]);
   if (!apps.length) return { applications: [] };
   const ids = apps.map((a: any) => a.id);
   const neighbors: Neighbor[] = (await q(

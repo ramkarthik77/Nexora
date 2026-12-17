@@ -8,11 +8,11 @@ const SHARED_INFRA = ["dispatcher", "cdn", "waf", "dns_zone", "hosting", "load_b
 /** Security Command Center data — every number computed from the database. */
 export async function getDashboard(workspaceId: string) {
   const counts = await one<any>(
-    `select (select count(*)::int from entities where workspace_id = $1) as entities,
-            (select count(*)::int from entities where workspace_id = $1 and type = 'website') as websites,
-            (select count(*)::int from entities where workspace_id = $1 and type = 'domain') as domains,
-            (select count(*)::int from entities where workspace_id = $1 and type = 'application') as applications,
-            (select count(*)::int from relationships where workspace_id = $1) as relationships,
+    `select (select count(*)::int from entities where workspace_id = $1 and verification_status <> 'stale') as entities,
+            (select count(*)::int from entities where workspace_id = $1 and type = 'website' and verification_status <> 'stale') as websites,
+            (select count(*)::int from entities where workspace_id = $1 and type = 'domain' and verification_status <> 'stale') as domains,
+            (select count(*)::int from entities where workspace_id = $1 and type = 'application' and verification_status <> 'stale') as applications,
+            (select count(*)::int from relationships where workspace_id = $1 and state <> 'stale') as relationships,
             (select count(*)::int from documents where workspace_id = $1) as documents,
             (select count(*)::int from pipeline_runs where workspace_id = $1) as runs,
             (select count(*)::int from findings f where f.workspace_id = $1 and ${OPEN_FINDING_SQL("f")}) as open_risks,
@@ -51,7 +51,7 @@ export async function getDashboard(workspaceId: string) {
     hasData: true as const,
     counts,
     kpis: {
-      websites: { value: counts.websites, formula: "Count of website entities in the estate inventory (distinct normalized URLs/hostnames).", secondary: `${counts.domains} domains` },
+      websites: { value: counts.websites, formula: "Count of current website entities in the estate inventory (distinct normalized URLs/hostnames; stale records no longer seen in the latest full build are excluded).", secondary: `${counts.domains} domains` },
       applications: { value: counts.applications, formula: "Count of application entities discovered across evidence documents.", secondary: `${counts.relationships} relationships` },
       openRisks: { value: counts.open_risks, formula: "Findings in status Discovered, Reviewed, Confirmed or Remediated (awaiting validation), excluding duplicates, false positives and accepted risks.", secondary: `${counts.open_critical_high} critical or high` },
       coverage: { value: total ? Math.round((covered / total) * 1000) / 10 : 0, covered, total, formula: `${COVERAGE_FORMULA} Governance records are excluded. ${covered} of ${total} entities covered.`, secondary: `${counts.open_gaps} open evidence gaps` },

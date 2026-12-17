@@ -51,7 +51,7 @@ function severityBars(rows: any[]) {
 // ─────────────────────────────────────────────────────────────────────────────
 async function executiveSummary(ws: string): Promise<Partial<ReportModel>> {
   const [types, evidenceCov, findings, gaps, controls, roadmap, docs] = await Promise.all([
-    q<any>(`select type, count(*)::int n, count(*) filter (where verification_status = 'confirmed')::int confirmed from entities where workspace_id = $1 group by type`, [ws]),
+    q<any>(`select type, count(*)::int n, count(*) filter (where verification_status = 'confirmed')::int confirmed from entities where workspace_id = $1 and verification_status <> 'stale' group by type`, [ws]),
     one<any>(`select count(*)::int total, count(*) filter (where exists (select 1 from entity_evidence x where x.entity_id = e.id))::int with_evidence from entities e where e.workspace_id = $1`, [ws]),
     openFindings(ws),
     q<any>(`select gap_type, severity, count(*)::int n from evidence_gaps where workspace_id = $1 and status = 'open' group by gap_type, severity order by n desc`, [ws]),
@@ -122,7 +122,7 @@ async function estateInventory(ws: string): Promise<Partial<ReportModel>> {
 }
 
 async function applicationSecurity(ws: string, params: { entityId?: string }): Promise<Partial<ReportModel>> {
-  const apps = await q<any>(`select id, name, attributes, verification_status from entities where workspace_id = $1 and type = 'application' ${params.entityId ? "and id = $2" : ""} order by name`, params.entityId ? [ws, params.entityId] : [ws]);
+  const apps = await q<any>(`select id, name, attributes, verification_status from entities where workspace_id = $1 and type = 'application' and verification_status <> 'stale' ${params.entityId ? "and id = $2" : ""} order by name`, params.entityId ? [ws, params.entityId] : [ws]);
   if (params.entityId && !apps.length) throw new HttpError(404, "Application not found in this workspace.");
   const appIds = apps.map((a) => a.id);
   // Findings on the application itself or on anything it directly relates to.
