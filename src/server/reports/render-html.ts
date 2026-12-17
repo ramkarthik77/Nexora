@@ -64,11 +64,11 @@ footer{color:var(--subtle);font-size:11.5px;margin-top:28px}
 <div class="meta">${esc(m.subtitle)} · Generated ${esc(generated)}${m.generatedBy ? ` by ${esc(m.generatedBy)}` : ""} · All figures computed from the STRATUM database at generation time.</div>
 ${m.notes.map((n) => `<div class="meta">${esc(n)}</div>`).join("")}
 ${toc ? `<nav class="toc" aria-label="Sections">${toc}</nav>` : ""}</header>
-${m.metrics.length ? `<div class="metrics">${m.metrics.map((x) => `<div class="metric ${x.tone ?? ""}"><div class="l">${esc(x.label)}</div><div class="v">${esc(typeof x.value === "number" ? x.value.toLocaleString("en-GB") : x.value)}</div>${x.hint ? `<div class="h">${esc(x.hint)}</div>` : ""}</div>`).join("")}</div>` : ""}
+${m.metrics.length ? `<div class="metrics">${m.metrics.map((x) => `<div class="metric ${esc(x.tone ?? "")}"><div class="l">${esc(x.label)}</div><div class="v">${esc(typeof x.value === "number" ? x.value.toLocaleString("en-GB") : x.value)}</div>${x.hint ? `<div class="h">${esc(x.hint)}</div>` : ""}</div>`).join("")}</div>` : ""}
 ${m.sections.map((s) => {
   const max = Math.max(1, ...(s.bars?.items.map((b) => b.value) ?? [1]));
   return `<section id="${esc(s.id)}"><h2>${esc(s.title)}</h2>${s.description ? `<p class="desc">${esc(s.description)}</p>` : ""}
-  ${s.bars ? `<div class="bars" role="img" aria-label="${esc(s.bars.title)}: ${esc(s.bars.items.map((b) => `${b.label} ${b.value}`).join(", "))}"><h3>${esc(s.bars.title)}</h3>${s.bars.items.map((b) => `<div class="bar"><span>${esc(b.label)}</span><span class="track"><span class="fill ${esc(b.tone ?? "")}" style="width:${(b.value / max) * 100}%"></span></span><span class="n">${b.value}</span></div>`).join("")}</div>` : ""}
+  ${s.bars ? `<div class="bars" role="img" aria-label="${esc(s.bars.title)}: ${esc(s.bars.items.map((b) => `${b.label} ${b.value}`).join(", "))}"><h3>${esc(s.bars.title)}</h3>${s.bars.items.map((b) => `<div class="bar"><span>${esc(b.label)}</span><span class="track"><span class="fill ${esc(b.tone ?? "")}" style="width:${Math.max(0, Math.min(100, (Number(b.value) / max) * 100)) || 0}%"></span></span><span class="n">${esc(b.value)}</span></div>`).join("")}</div>` : ""}
   ${(s.tables ?? []).map(renderTable).join("")}
   ${s.bullets?.length ? `<ul class="bul">${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</section>`;
 }).join("")}

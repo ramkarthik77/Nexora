@@ -61,7 +61,7 @@ export function downloadResponse(file: { body: Buffer | string; contentType: str
       "content-type": file.contentType,
       "content-disposition": `${inline ? "inline" : "attachment"}; filename="${file.fileName}"`,
       "cache-control": "no-store",
-      ...(file.contentType.startsWith("text/html") ? { "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:" } : {}),
+      ...(file.contentType.startsWith("text/html") ? { "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; sandbox allow-scripts allow-popups" } : {}),
     },
   });
 }
