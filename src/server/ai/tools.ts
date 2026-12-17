@@ -7,12 +7,12 @@ import { controlCitations, entityCitations, findingCitations, mergeCitations, re
 import { planRoadmap, listRoadmap, phaseWindows } from "../roadmap";
 import type { ToolResult, AnswerMetric } from "./types";
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const typeLabel = (t: string, n = 1) => {
+export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+export const typeLabel = (t: string, n = 1) => {
   const l = ENTITY_TYPE_LABELS[t as EntityType] ?? t.replace(/_/g, " ");
   return n === 1 ? l : l.endsWith("y") ? `${l.slice(0, -1)}ies` : l.endsWith("s") ? l : `${l}s`;
 };
-const entityHref = (id: string) => `/estate/inventory?entity=${id}`;
+export const entityHref = (id: string) => `/estate/inventory?entity=${id}`;
 
 /** Words in a question that name an entity type. */
 const TYPE_WORDS: [RegExp, EntityType][] = [
@@ -56,7 +56,7 @@ async function mostSharedOfType(workspaceId: string, type: EntityType): Promise<
   return ofType[0] ?? null;
 }
 
-function empty(tool: string, input: Record<string, unknown>, headline: string, unknown: string[] = []): ToolResult {
+export function empty(tool: string, input: Record<string, unknown>, headline: string, unknown: string[] = []): ToolResult {
   return { tool, input, data: {}, metrics: [], sections: [], known: [], unknown, citations: [], headline };
 }
 
@@ -232,7 +232,10 @@ export async function assessmentTool(workspaceId: string, question: string): Pro
   const outcomeCounts = new Map<string, number>();
   for (const c of controls) outcomeCounts.set(c.outcome, (outcomeCounts.get(c.outcome) ?? 0) + 1);
   const attention = controls.filter((c) => ["fail", "partial", "unable_to_verify", "manual_review"].includes(c.outcome) || (!c.decided && ["fail", "partial"].includes(c.suggested_outcome)));
-  const citeIds = [...attention, ...noEvidence].slice(0, 8).map((c) => c.id);
+  const proposedOnly = controls.filter((c) => !c.approved_evidence && c.proposed_evidence);
+  const withApproved = controls.filter((c) => c.approved_evidence);
+  // Always cite: controls needing attention / without evidence first, then the rest of the scope in order.
+  const citeIds = [...new Set([...attention, ...noEvidence, ...controls].map((c) => c.id))].slice(0, 6);
   const citations = await controlCitations(workspaceId, citeIds, 1);
   const scope = section ? `${fw.name} section ${section.original_id} (${section.title})` : fw.name;
   return {
@@ -242,20 +245,23 @@ export async function assessmentTool(workspaceId: string, question: string): Pro
       { label: "Controls with a reviewer verdict", value: decided.length, status: "verified" },
       { label: "Engine-suggested outcomes only", value: suggestedOnly.length, status: "potential", detail: "Suggestions never become final verdicts on their own" },
       { label: "Controls without evidence", value: noEvidence.length, status: "missing" },
+      { label: "Evidence proposed, not reviewed", value: proposedOnly.length, status: "potential", detail: "Engine-proposed evidence mappings awaiting analyst approval" },
     ],
     sections: [
       { title: `Outcomes · ${scope}`, items: [...outcomeCounts.entries()].map(([o, n]) => ({ label: `${OUTCOME_LABELS[o as ControlOutcome] ?? o}: ${n}` })) },
       ...(attention.length ? [{ title: "Controls needing attention", items: attention.slice(0, 12).map((c) => ({ label: `${c.original_id} ${c.title}`, detail: `${OUTCOME_LABELS[c.outcome as ControlOutcome]}${c.suggested_outcome && !c.decided ? ` · suggested ${OUTCOME_LABELS[c.suggested_outcome as ControlOutcome] ?? c.suggested_outcome}` : ""}`, status: c.decided ? "verified" as const : "potential" as const, controlId: c.id, href: `/security/assessments?control=${c.id}` })) }] : []),
+      { title: "Controls and evidence", items: controls.slice(0, 12).map((c) => ({ label: `${c.original_id} ${c.title}`, detail: `${OUTCOME_LABELS[c.outcome as ControlOutcome] ?? c.outcome} · ${c.approved_evidence} approved / ${c.proposed_evidence} proposed evidence mapping${c.approved_evidence + c.proposed_evidence === 1 ? "" : "s"}`, status: c.approved_evidence ? "verified" as const : c.proposed_evidence ? "potential" as const : "missing" as const, controlId: c.id, href: `/security/assessments?control=${c.id}` })) },
       ...(noEvidence.length ? [{ title: "Evidence gaps", items: noEvidence.slice(0, 12).map((c) => ({ label: `${c.original_id} ${c.title}`, detail: c.section_ref ? `Section ${c.section_ref}` : undefined, status: "missing" as const, controlId: c.id, href: `/security/assessments?control=${c.id}` })) }] : []),
     ],
     known: [`${scope}: ${controls.length} controls (version ${fw.version_no}).`, ...(assessment ? [`Latest assessment: ${assessment.name}.`] : [])],
     unknown: [
       ...(noEvidence.length ? [`${plural(noEvidence.length, "control")} have no mapped evidence and cannot pass.`] : []),
+      ...(proposedOnly.length ? [`${plural(proposedOnly.length, "control")} rely only on engine-proposed evidence mappings that no analyst has approved yet.`] : []),
       ...(controls.length - decided.length ? [`${plural(controls.length - decided.length, "control")} have no reviewer verdict yet.`] : []),
       ...(!assessment ? ["No assessment has been started for this framework."] : []),
     ],
     citations,
-    headline: `${scope} has ${controls.length} controls: ${decided.length} with a reviewer verdict, ${suggestedOnly.length} with engine suggestions only, and ${noEvidence.length} without any mapped evidence${attention.length ? `; ${attention.length} need attention` : ""}.`,
+    headline: `${scope} has ${controls.length} controls: ${decided.length} with a reviewer verdict, ${suggestedOnly.length} with engine suggestions only. Evidence: ${withApproved.length} with reviewer-approved evidence, ${proposedOnly.length} with engine-proposed evidence awaiting review, ${noEvidence.length} with none${attention.length ? `; ${attention.length} need attention` : ""}.`,
   };
 }
 
@@ -354,7 +360,7 @@ export async function incidentTool(workspaceId: string, question: string, entiti
       ...(impact.missingRecovery.length ? [`No recovery procedure is documented for ${impact.missingRecovery.map((m) => m.name).join(", ")}.`] : []),
     ],
     citations,
-    headline: `If ${target.name} fails, ${plural(vApps, "application")} ${vApps === 1 ? "is" : "are"} verified as affected through documented dependencies; ${plural(pSites + pApps, "further system")} (${pSites} website${pSites === 1 ? "" : "s"}${pApps ? `, ${pApps} application${pApps === 1 ? "" : "s"}` : ""}) could be affected through unconfirmed paths, and ${plural(impact.missingRecovery.length, "recovery procedure")} ${impact.missingRecovery.length === 1 ? "is" : "are"} missing.`,
+    headline: `If ${target.name} fails, ${plural(vApps, "application")}${vSites ? ` and ${plural(vSites, "website")}` : ""} ${vApps + vSites === 1 ? "is" : "are"} verified as affected through documented dependencies${impact.regions.length ? ` (regions ${impact.regions.join(", ")})` : ""}; ${pSites + pApps ? `${plural(pSites + pApps, "further system")} (${pSites} website${pSites === 1 ? "" : "s"}${pApps ? `, ${pApps} application${pApps === 1 ? "" : "s"}` : ""}) could be affected through unconfirmed paths` : "no further impact is inferred through unconfirmed paths"}, and ${plural(impact.missingRecovery.length, "recovery procedure")} ${impact.missingRecovery.length === 1 ? "is" : "are"} missing.`,
   };
 }
 

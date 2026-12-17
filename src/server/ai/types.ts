@@ -50,7 +50,7 @@ export const SectionSchema = z.object({
   items: z.array(SectionItemSchema).max(LIMITS.sectionItems).optional(),
 });
 
-export const INTENTS = ["estate", "security", "assessment", "graph", "incident", "roadmap", "unknown"] as const;
+export const INTENTS = ["estate", "security", "assessment", "graph", "incident", "roadmap", "certificates", "websites", "access", "dependencies", "ownership", "debt", "recovery", "conflicts", "gaps", "guardrail", "unknown"] as const;
 export type Intent = (typeof INTENTS)[number];
 
 export const AssistantAnswerSchema = z.object({

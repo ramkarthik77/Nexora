@@ -7,27 +7,49 @@ import { log } from "../log";
 import { AssistantAnswerSchema, LIMITS, ProviderError, type AskContext, type AssistantAnswer, type Citation, type IntelligenceProvider, type Intent, type ToolResult } from "./types";
 import { assessmentTool, estateTool, graphTool, incidentTool, resolveEntities, roadmapTool, securityTool } from "./tools";
 import { activeProvider } from "./provider";
+import { accessTool, certificatesTool, conflictsTool, debtTool, dependencyTool, gapsTool, guardrailKind, guardrailTool, ownershipTool, recoveryTool, websitesTool } from "./posture-tools";
 import { MockProvider } from "./providers/mock";
 import type { Node } from "./graph";
 
-/** Deterministic intent routing. Order matters: assessment and incident phrasing win over generic "risk"/"fail" words. */
+/** Deterministic intent routing. Order matters: the guardrail first, then explicit framework/control phrasing, failure
+ * scenarios, and the specific posture tools before the generic findings / inventory tools. */
 export function routeIntent(question: string, entityCount: number): Intent {
   const s = question.toLowerCase();
-  if (/\b(controls?|frameworks?|assessments?|section \w+|compliance|requirements?|evidence gaps?)\b/.test(s)) return "assessment";
-  if (/\b(fails?|failed|failure|outage|goes down|go down|is down|unavailable|blast radius|at risk if|impact(ed)? if|what happens if|compromised)\b/.test(s)) return "incident";
+  if (guardrailKind(question)) return "guardrail";
+  if (/\b(controls?|frameworks?|assessments?|section \w+|compliance|requirements?|baseline)\b/.test(s)) return "assessment";
+  if (/\b(fails?|failed|failure|outage|goes down|go down|is down|unavailable|blast radius|at risk if|impact(ed)? if|what happens if|compromised)\b/.test(s) && !/\b(restore|recovery) tests?\b/.test(s)) return "incident";
+  if (/\b(conflict\w*|contradict\w*|disagree\w*|inconsisten\w*|mismatch\w*)\b/.test(s) && !/\bcert(ificate)?s?\b/.test(s)) return "conflicts";
+  if (/\bcert(ificate)?s?\b|\bx\.?509\b/.test(s)) return "certificates";
+  if (/cve-\d{4}-\d+/.test(s) || /\b(vulnerab\w*|outdated|cves?|insecure)\b[^?]{0,40}\b(dependenc\w*|librar\w*|packages?|components?)\b|\b(dependenc\w*|librar\w*|packages?)\b[^?]{0,40}\b(vulnerab\w*|cves?|outdated)\b|\b(log4j|log4shell|text4shell|supply chain)\b/.test(s)) return "dependencies";
+  if (/\b(privileged|mfa|multi-?factor|2fa|admin accounts?|service (accounts?|identit\w*)|access reviews?|recertif\w*)\b/.test(s)) return "access";
+  if (/\b(waf|unmonitored|not monitored|availability monitor\w*|origin protection|tls|per region|by region|regions?)\b/.test(s) || (/\b(websites?|sites?)\b/.test(s) && /\b(monitor\w*|production|prod|emea|apac|latam|na)\b/.test(s))) return "websites";
+  if (/\b(recover\w*|restore|backups?|rto|rpo|disaster|dr plans?|resilien\w*)\b/.test(s)) return "recovery";
+  if (/\b(technical debt|tech debt|debt register|debt)\b/.test(s)) return "debt";
+  if (/\b(who owns|owners?|ownership|owned by|unowned|orphan\w*|accountable)\b/.test(s)) return "ownership";
+  if (/\b(evidence gaps?|gaps?|missing evidence|undocumented)\b/.test(s)) return "gaps";
   if (/\b(path|paths|connected|connects?|between|depends? on|dependency|dependencies of|relationships?|linked|upstream|downstream|neighbou?rs)\b/.test(s) && entityCount > 0) return "graph";
   if (/\b(roadmap|priorit\w*|fix first|what should we|next steps|remediation plan|2027)\b/.test(s)) return "roadmap";
-  if (/\b(findings?|vulnerab\w*|cve-\d|risks?|severity|critical|expired|expir\w*|certificates?|exposure|exposed|secure|secrets?|patch\w*|weakness\w*)\b/.test(s)) return "security";
+  if (/\b(findings?|vulnerab\w*|cve-\d|risks?|severity|critical|expired|expir\w*|exposure|exposed|secure|secrets?|patch\w*|weakness\w*)\b/.test(s)) return "security";
   return "estate";
 }
 
 async function runTools(workspaceId: string, intent: Intent, question: string, entities: Node[]): Promise<ToolResult[]> {
   switch (intent) {
+    case "guardrail": return guardrailTool(workspaceId, question);
     case "incident": return [await incidentTool(workspaceId, question, entities)];
     case "graph": return [await graphTool(workspaceId, entities)];
     case "security": return [await securityTool(workspaceId, question, entities)];
     case "assessment": return [await assessmentTool(workspaceId, question)];
     case "roadmap": return [await roadmapTool(workspaceId)];
+    case "certificates": return [await certificatesTool(workspaceId, question, entities)];
+    case "websites": return [await websitesTool(workspaceId, question)];
+    case "access": return [await accessTool(workspaceId, question)];
+    case "dependencies": return [await dependencyTool(workspaceId, question)];
+    case "ownership": return [await ownershipTool(workspaceId, question, entities)];
+    case "debt": return [await debtTool(workspaceId, question)];
+    case "recovery": return [await recoveryTool(workspaceId, question, entities)];
+    case "conflicts": return [await conflictsTool(workspaceId, entities)];
+    case "gaps": return [await gapsTool(workspaceId, question, entities)];
     default: return [await estateTool(workspaceId, question, entities)];
   }
 }

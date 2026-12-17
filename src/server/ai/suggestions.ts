@@ -15,10 +15,12 @@ export async function suggestedQuestions(workspaceId: string, contextEntityId?: 
   ]);
   const has = (t: string) => types.some((x) => x.type === t);
   if (has("dispatcher")) out.push("Which applications are at risk if our shared Dispatcher fails?");
+  if (has("certificate")) out.push("Which certificates are expired?");
   if (crit?.n) out.push("Which critical findings are open?");
+  if (has("privileged_account")) out.push("Which privileged accounts have no MFA?");
   if (fw) out.push(`Which controls in ${fw.name} have no evidence?`);
   out.push("What should we fix first?");
   if (has("application")) out.push("How many applications do we have?");
   else if (types.length) out.push(`How many ${(ENTITY_TYPE_LABELS[types[0].type as EntityType] ?? types[0].type).toLowerCase()}s do we have?`);
-  return [...new Set(out)].slice(0, 6);
+  return [...new Set(out)].slice(0, 8);
 }

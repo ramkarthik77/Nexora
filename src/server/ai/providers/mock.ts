@@ -36,6 +36,16 @@ function suggestionsFor(input: ProviderInput): string[] {
     case "assessment": return ["Which controls have no evidence?", "What should we fix first?"];
     case "graph": return e ? [`What happens if ${e} fails?`, `Which findings affect ${e}?`] : ["Which applications depend on the shared Dispatcher?"];
     case "roadmap": return ["Which critical findings are open?", "Which controls have no evidence?"];
+    case "certificates": return ["Which certificates expire in the next 30 days?", "Which records conflict?"];
+    case "websites": return ["Which production websites are not monitored?", "Which production websites do not have WAF enforced?"];
+    case "access": return ["Which privileged accounts have stale access reviews?", "Which systems have no owner?"];
+    case "dependencies": return ["Which applications are affected by CVE-2021-44228?", "What should we fix first?"];
+    case "ownership": return ["Which systems have no owner?", "Which records conflict?"];
+    case "debt": return ["What should we fix first?", "Which applications have no recovery plan?"];
+    case "recovery": return ["Which applications have no recovery plan?", "Which applications are at risk if our shared Dispatcher fails?"];
+    case "conflicts": return ["Which certificates are expired?", "Who owns Careers Portal?"];
+    case "gaps": return ["Which systems have no owner?", "Which controls have no evidence?"];
+    case "guardrail": return ["Which controls have no evidence?", "Which secrets were found in documents?"];
     default: return ["Which applications are at risk if our shared Dispatcher fails?", "Which critical findings are open?"];
   }
 }

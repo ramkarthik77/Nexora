@@ -58,26 +58,45 @@ export async function relationshipCitations(workspaceId: string, relationshipIds
   return capPerOwner(rows, perRel).map((r) => toCitation(r, { entityId: (r as any).source_id }));
 }
 
+/** Control citations: the control's own source requirement row (framework document locator) first, then mapped
+ * evidence — claim-level mappings, or else the evidence behind a mapped entity. */
 export async function controlCitations(workspaceId: string, controlIds: string[], perControl = 1): Promise<Citation[]> {
   if (!controlIds.length) return [];
-  const rows = await q<Row>(`select x.control_id as owner_id, ${SELECT} from control_mappings x
-    join controls ct on ct.id = x.control_id and ct.workspace_id = $1 ${JOINS}
-    where x.workspace_id = $1 and x.control_id = any($2::uuid[]) and x.status <> 'rejected' and x.claim_id is not null ${ORDER}`, [workspaceId, controlIds]);
-  const out = capPerOwner(rows, perControl).map((r) => toCitation(r, { controlId: r.owner_id }));
-  // Controls also cite their own source requirement (framework document locator).
-  const src = await q<any>(`select ct.id, ct.source_locator, d.id as document_id, d.file_name, ct.original_id, ct.title
+  const sources: Citation[] = [];
+  const src = await q<any>(`select ct.id, ct.source_locator, d.id as document_id, d.file_name, ct.original_id, ct.title, v.source_version_id
     from controls ct join framework_versions v on v.id = ct.framework_version_id and v.workspace_id = $1
     join document_versions dv on dv.id = v.source_version_id and dv.workspace_id = $1
     join documents d on d.id = dv.document_id and d.workspace_id = $1
     where ct.workspace_id = $1 and ct.id = any($2::uuid[]) and ct.source_locator is not null`, [workspaceId, controlIds]);
   for (const s of src) {
-    if (out.some((c) => c.controlId === s.id)) continue;
-    const seg = await q<any>(`select id, text from document_segments where workspace_id = $1 and version_id = (select current_version_id from documents where id = $2 and workspace_id = $1) and locator @> $3::jsonb limit 1`,
-      [workspaceId, s.document_id, JSON.stringify(s.source_locator)]);
-    out.push({ documentId: s.document_id, fileName: s.file_name, locator: s.source_locator, locatorLabel: describeLocator(s.source_locator).slice(0, 200) || "document",
+    const seg = await q<any>(`select id, text from document_segments where workspace_id = $1 and version_id = $2 and locator @> $3::jsonb order by ordinal limit 1`,
+      [workspaceId, s.source_version_id, JSON.stringify(s.source_locator)]);
+    sources.push({ documentId: s.document_id, fileName: s.file_name, locator: s.source_locator, locatorLabel: describeLocator(s.source_locator).slice(0, 200) || "document",
       snippet: snippet(seg[0]?.text ?? `${s.original_id} ${s.title}`), ...(seg[0] ? { segmentId: seg[0].id } : {}), controlId: s.id });
   }
-  return out;
+  const order = new Map(controlIds.map((id, i) => [id, i]));
+  sources.sort((a, b) => (order.get(a.controlId!) ?? 0) - (order.get(b.controlId!) ?? 0));
+
+  const rows = await q<Row>(`select x.control_id as owner_id, ${SELECT} from control_mappings x
+    join controls ct on ct.id = x.control_id and ct.workspace_id = $1 ${JOINS}
+    where x.workspace_id = $1 and x.control_id = any($2::uuid[]) and x.status <> 'rejected' and x.claim_id is not null
+    ${ORDER.replace("order by owner_id,", "order by owner_id, (x.status = 'approved') desc,")}`, [workspaceId, controlIds]);
+  const mapped = capPerOwner(rows, perControl).map((r) => toCitation(r, { controlId: r.owner_id }));
+  const covered = new Set(mapped.map((c) => c.controlId));
+  const uncovered = controlIds.filter((id) => !covered.has(id));
+  if (uncovered.length) {
+    // Entity-level mappings: cite the source rows behind the mapped entity (approved first, then evidence-backed).
+    const ent = await q<Row & { entity_id: string }>(`select distinct on (x.control_id) x.control_id as owner_id, x.entity_id, ${SELECT}
+      from control_mappings x
+      join entity_evidence ee on ee.entity_id = x.entity_id
+      join claims c on c.id = ee.claim_id and c.workspace_id = $1 and c.status <> 'rejected'
+      join documents d on d.id = c.document_id and d.workspace_id = $1
+      left join document_segments s on s.id = c.segment_id and s.workspace_id = $1
+      where x.workspace_id = $1 and x.control_id = any($2::uuid[]) and x.status <> 'rejected' and x.entity_id is not null
+      order by x.control_id, (x.status = 'approved') desc, (s.id is null), c.confidence desc, x.created_at`, [workspaceId, uncovered]);
+    for (const r of ent) mapped.push(toCitation(r, { controlId: r.owner_id, entityId: r.entity_id }));
+  }
+  return [...sources, ...mapped];
 }
 
 /** De-duplicate and bound a citation list. */
@@ -89,6 +108,30 @@ export function mergeCitations(lists: Citation[][], max = 20): Citation[] {
     if (seen.has(k)) continue;
     seen.add(k); out.push(c);
     if (out.length >= max) return out;
+  }
+  return out;
+}
+
+export interface ClaimRef { claimId: string; entityId?: string; findingId?: string; controlId?: string }
+
+/** Cite specific claims (e.g. an observation's or conflict's source rows), preserving the requested order. */
+export async function claimCitations(workspaceId: string, refs: ClaimRef[]): Promise<Citation[]> {
+  const ids = [...new Set(refs.map((r) => r.claimId).filter(Boolean))];
+  if (!ids.length) return [];
+  const rows = await q<Row>(`select c.id as owner_id, ${SELECT} from claims c
+    join documents d on d.id = c.document_id and d.workspace_id = $1
+    left join document_segments s on s.id = c.segment_id and s.workspace_id = $1
+    where c.workspace_id = $1 and c.id = any($2::uuid[]) and c.status <> 'rejected'`, [workspaceId, ids]);
+  const byId = new Map(rows.map((r) => [r.claim_id, r]));
+  const out: Citation[] = [];
+  const seen = new Set<string>();
+  for (const ref of refs) {
+    const r = byId.get(ref.claimId);
+    if (!r) continue;
+    const k = `${r.document_id}|${JSON.stringify(r.locator)}|${ref.entityId ?? ""}|${ref.findingId ?? ""}|${ref.controlId ?? ""}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(toCitation(r, { ...(ref.entityId ? { entityId: ref.entityId } : {}), ...(ref.findingId ? { findingId: ref.findingId } : {}), ...(ref.controlId ? { controlId: ref.controlId } : {}) }));
   }
   return out;
 }
