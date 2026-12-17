@@ -1,0 +1,57 @@
+# Local STRATUM: PostgreSQL + one-shot init (migrations, seed, synthetic estate) + web + worker.
+#   docker compose up --build      → http://localhost:3000  (admin@nexora.local / nexora-demo-2027)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: nexora
+      POSTGRES_PASSWORD: nexora
+      POSTGRES_DB: nexora
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexora"]
+      interval: 3s
+      retries: 30
+    ports: ["127.0.0.1:5432:5432"]
+
+  init:
+    build: .
+    command: sh -c "npm run db:migrate && npm run estate:generate && npm run db:seed -- /app/estate"
+    environment: &env
+      DATABASE_URL: postgres://nexora:nexora@db:5432/nexora
+      NEXORA_ALLOWED_ROOTS: /app/estate,/evidence
+      NEXORA_AI_PROVIDER: mock
+      NEXORA_REFERENCE_DATE: "2026-12-01"
+    volumes: &vols
+      - estate:/app/estate
+      - ./evidence:/evidence:ro
+      - backups:/app/var/backups
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build: .
+    command: npm start
+    environment: *env
+    volumes: *vols
+    ports: ["127.0.0.1:3000:3000"]
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 10s
+      retries: 10
+    depends_on:
+      init: { condition: service_completed_successfully }
+
+  worker:
+    build: .
+    command: npm run worker
+    environment: *env
+    volumes: *vols
+    restart: unless-stopped
+    depends_on:
+      init: { condition: service_completed_successfully }
+
+volumes:
+  pgdata:
+  estate:
+  backups:

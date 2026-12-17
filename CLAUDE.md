@@ -1,9 +1,9 @@
-# Nexora — engineering conventions
+# STRATUM — engineering conventions
 
-Nexora is an enterprise security intelligence platform: point it at an authorized folder of documentation, click
+STRATUM (formerly Nexora) is an enterprise security intelligence platform: point it at an authorized folder of documentation, click
 **Build Estate Intelligence**, and it produces an evidence-backed estate inventory, knowledge graph, findings,
 dynamic framework assessments, incident impact analysis, an assistant and reports. The authoritative product spec
-is `docs/specification.md`; the acceptance checklist is in `docs/acceptance-report.md`.
+is `docs/specification.md` (written under the old name Nexora); the acceptance checklist is in `docs/acceptance-report.md`.
 
 ## Stack
 Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind v4 (tokens in `src/app/globals.css`) · Radix (`radix-ui`)
@@ -18,6 +18,9 @@ Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind v4 (token
   - `security/`, `assessments/`, `response/`, `ai/`, `reports/`, `roadmap/` — domain services used by API routes.
 - `src/worker/main.ts` — background worker (`npm run worker`); claims jobs with `FOR UPDATE SKIP LOCKED`, leases + heartbeats.
 - `src/app/(app)/<area>/…` — pages; `src/app/api/…/route.ts` — JSON APIs. `src/components/ui` design system, `src/components/<area>` feature components.
+
+## Branding
+User-facing name is **STRATUM** — "Enterprise Security & Intelligence Platform", tagline "Uncover Everything. Overlook Nothing.", assistant "Ask STRATUM". Internal identifiers keep the `nexora` name for compatibility (database `nexora`, `NEXORA_*` env vars, `nexora_session` cookie, `nexora:ask` event, test ids). Never show "Nexora" in the UI, reports or docs.
 
 ## Rules
 - Every query is scoped by `workspace_id` taken from the session (`user.workspaceId`), never from the request body. Lookups by id must include `and workspace_id = $n` (tenant isolation).

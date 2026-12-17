@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { Menu, Search, Settings, X } from "lucide-react";
 import { NAV } from "@/lib/nav";
 import { cn } from "@/lib/utils";
-import { Logo } from "./logo";
+import { Logo, Wordmark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
 import { CommandPalette } from "./command-palette";
@@ -68,7 +68,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
         <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-bg-subtle/50 lg:flex">
           <div className="flex h-14 items-center gap-2.5 border-b border-border px-4">
             <Logo className="size-6" />
-            <div className="min-w-0 leading-tight"><p className="text-sm font-semibold tracking-tight">Nexora</p><p className="truncate text-[11px] text-fg-subtle">{user.workspaceName}</p></div>
+            <div className="min-w-0 leading-tight"><Wordmark className="text-[13px]" /><p className="truncate text-[11px] text-fg-subtle">{user.workspaceName}</p></div>
           </div>
           {sidebar}
         </aside>
@@ -77,7 +77,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
             <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
             <motion.aside initial={{ x: -260 }} animate={{ x: 0 }} className="absolute inset-y-0 left-0 w-64 border-r border-border bg-panel">
               <div className="flex h-14 items-center justify-between border-b border-border px-4">
-                <div className="flex items-center gap-2"><Logo className="size-6" /><span className="text-sm font-semibold">Nexora</span></div>
+                <div className="flex items-center gap-2"><Logo className="size-6" /><Wordmark className="text-[13px]" /></div>
                 <button aria-label="Close navigation" onClick={() => setMobileOpen(false)} className="rounded p-1 hover:bg-bg-subtle"><X className="size-4" /></button>
               </div>
               {sidebar}

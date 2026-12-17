@@ -1,8 +1,8 @@
 {
-  "name": "nexora",
+  "name": "stratum",
   "version": "1.0.0",
   "private": true,
-  "description": "Nexora — Enterprise Security Intelligence Platform",
+  "description": "STRATUM — Enterprise Security & Intelligence Platform",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
@@ -21,6 +21,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

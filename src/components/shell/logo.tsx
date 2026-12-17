@@ -1,10 +1,28 @@
+/** STRATUM mark: a top stratum (diamond) over two chevron layers, drawn as strokes in the brand accent. */
 export function Logo({ className = "size-6" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} role="img" aria-label="Nexora">
-      <defs><linearGradient id="nx-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="hsl(var(--accent))" /><stop offset="1" stopColor="hsl(var(--low))" /></linearGradient></defs>
-      <rect width="32" height="32" rx="8" fill="url(#nx-g)" />
-      <path d="M9 23V9l14 14V9" fill="none" stroke="white" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="9" cy="9" r="2" fill="white" /><circle cx="23" cy="23" r="2" fill="white" />
+    <svg viewBox="0 0 48 48" className={className} role="img" aria-label="STRATUM" fill="none"
+      stroke="hsl(var(--brand))" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M24 7 41 16 24 25 7 16Z" fill="hsl(var(--brand) / 0.14)" />
+      <path d="M7 24.5 24 33.5 41 24.5" />
+      <path d="M7 32.5 24 41.5 41 32.5" />
     </svg>
+  );
+}
+
+export function Wordmark({ className = "" }: { className?: string }) {
+  return <span className={`font-semibold tracking-[0.22em] ${className}`}>STRATUM</span>;
+}
+
+/** Full lockup as in the brand reference: mark, wordmark, descriptor, divider, tagline. */
+export function BrandLockup() {
+  return (
+    <div className="flex flex-col items-center text-center">
+      <Logo className="size-14" />
+      <Wordmark className="mt-5 text-2xl font-medium tracking-[0.28em] text-fg" />
+      <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.14em] text-fg-muted">Enterprise Security &amp; Intelligence</p>
+      <div className="my-4 h-px w-56 bg-border" />
+      <p className="text-sm text-brand">Uncover Everything. Overlook Nothing.</p>
+    </div>
   );
 }
