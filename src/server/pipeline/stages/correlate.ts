@@ -14,6 +14,7 @@ export async function correlateStage(ctx: RunContext): Promise<StageResult> {
   const e = await persistEntities(ctx, model);
   await ctx.checkpoint();
   const r = await persistRelationships(ctx, model, e.ids);
+  if (e.created + r.created > 1000) await q(`analyze entities, entity_evidence, relationships, relationship_evidence`);
   const aliasMerges = claims.filter((c) => c.subject_type === "application" && model.resolve("application", c.subject_key) !== c.subject_key).length;
   const byType: Record<string, number> = {};
   for (const en of model.entities.values()) byType[en.type] = (byType[en.type] ?? 0) + 1;
@@ -99,28 +100,38 @@ async function persistRelationships(ctx: RunContext, model: Model, ids: Map<stri
   let created = 0;
   const kept: string[] = [];
   const list = [...model.rels.values()];
-  const B = 300;
+  const B = 1000;
   for (let s = 0; s < list.length; s += B) {
+    // Batched upsert (one statement per chunk); evidence links mapped back by (source, target, type).
+    const chunk = new Map<string, { r: RelModel; row: Record<string, unknown> }>();
+    for (const r of list.slice(s, s + B)) {
+      const st = relState(r);
+      const k = `${key(r.src)}|${key(r.dst)}|${r.type}`;
+      if (chunk.has(k)) continue;
+      states[st.state] = (states[st.state] ?? 0) + 1;
+      chunk.set(k, { r, row: { source_id: key(r.src), target_id: key(r.dst), type: r.type, state: st.state, confidence: st.confidence, attributes: { documents: st.documents, ...(r.derived ? { derived: r.derived } : {}) } } });
+    }
     await tx(async (c) => {
-      for (const r of list.slice(s, s + B)) {
-        const st = relState(r);
-        states[st.state] = (states[st.state] ?? 0) + 1;
-        const attrs = { documents: st.documents, ...(r.derived ? { derived: r.derived } : {}) };
-        const row = await c.query(
-          `insert into relationships(workspace_id, source_id, target_id, type, state, confidence, attributes) values ($1,$2,$3,$4,$5,$6,$7)
-           on conflict (workspace_id, source_id, target_id, type) do update set
-             state = excluded.state,
-             confidence = excluded.confidence, attributes = excluded.attributes, last_seen_at = now()
-           returning id, (xmax = 0) as inserted`,
-          [ctx.workspaceId, key(r.src), key(r.dst), r.type, st.state, st.confidence, JSON.stringify(attrs)]);
-        if (row.rows[0].inserted) created++;
-        kept.push(row.rows[0].id);
-        const ev = [...r.claims, ...(r.supporting ?? [])].map((x) => x.id);
-        if (ev.length) await c.query(`insert into relationship_evidence(relationship_id, claim_id) select $1, unnest($2::uuid[]) on conflict do nothing`, [row.rows[0].id, ev]);
+      const res = await c.query(
+        `insert into relationships(workspace_id, source_id, target_id, type, state, confidence, attributes)
+         select $1, x.source_id, x.target_id, x.type, x.state, x.confidence, x.attributes
+           from jsonb_to_recordset($2::jsonb) as x(source_id uuid, target_id uuid, type text, state text, confidence real, attributes jsonb)
+         on conflict (workspace_id, source_id, target_id, type) do update set
+           state = excluded.state, confidence = excluded.confidence, attributes = excluded.attributes, last_seen_at = now()
+         returning id, source_id, target_id, type, (xmax = 0) as inserted`,
+        [ctx.workspaceId, JSON.stringify([...chunk.values()].map((x) => x.row))]);
+      const relIds: string[] = []; const claimIds: string[] = [];
+      for (const row of res.rows) {
+        if (row.inserted) created++;
+        kept.push(row.id);
+        const m = chunk.get(`${row.source_id}|${row.target_id}|${row.type}`);
+        if (!m) continue;
+        for (const x of [...m.r.claims, ...(m.r.supporting ?? [])]) { relIds.push(row.id); claimIds.push(x.id); }
       }
+      if (relIds.length) await c.query(`insert into relationship_evidence(relationship_id, claim_id) select * from unnest($1::uuid[], $2::uuid[]) on conflict do nothing`, [relIds, claimIds]);
     });
   }
   // Relationships no longer supported by any active claim are stale (kept for history, never shown as confirmed).
-  const stale = await q(`update relationships set state = 'stale' where workspace_id = $1 and not (id = any($2::uuid[])) and state <> 'stale' returning id`, [ctx.workspaceId, kept]);
+  const stale = await q(`update relationships set state = 'stale' where workspace_id = $1 and id not in (select unnest($2::uuid[])) and state <> 'stale' returning id`, [ctx.workspaceId, kept]);
   return { states, created, stale: stale.length };
 }

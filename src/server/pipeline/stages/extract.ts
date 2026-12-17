@@ -61,6 +61,8 @@ export async function extractStage(ctx: RunContext): Promise<StageResult> {
   }
   await upsertCapabilityRun(ctx, "self_assessment", "applied", rows.length, { stage: "extract", selection }, `Selected capabilities for ${rows.length} document(s) by content`);
   const byCap = Object.fromEntries(Object.entries(per).filter(([, v]) => v.claims).map(([k, v]) => [k, v.claims]));
+  // Large bulk loads leave planner statistics stale (nested loops over tens of thousands of rows in later stages).
+  if (inserted > 2000) await q(`analyze claims, document_segments`);
   const total = await one<{ n: number }>(`select count(*)::int as n from claims where workspace_id = $1 and status not in ('superseded','rejected')`, [ctx.workspaceId]);
   const failed = Object.values(per).reduce((a, p) => a + p.errors.length, 0);
   return {
@@ -96,6 +98,7 @@ async function extractOne(ctx: RunContext, d: { document_id: string; version_id:
   }
   return tx(async (cl) => {
     let inserted = 0;
+    const fresh = new Set<string>();
     const B = 400;
     for (let s = 0; s < rows.length; s += B) {
       const ch = rows.slice(s, s + B);
@@ -104,18 +107,29 @@ async function extractOne(ctx: RunContext, d: { document_id: string; version_id:
          select $1, $2, $3, $4, x.seg, x.loc, x.cap, x.st, x.sk, x.pred, x.ot, x.ok, x.val, x.conf, x.fp, x.sn, x.on_
            from unnest($5::uuid[], $6::jsonb[], $7::text[], $8::text[], $9::text[], $10::text[], $11::text[], $12::text[], $13::jsonb[], $14::real[], $15::text[], $16::text[], $17::text[])
              as x(seg, loc, cap, st, sk, pred, ot, ok, val, conf, fp, sn, on_)
-         on conflict (workspace_id, fingerprint) do nothing`,
+         on conflict (workspace_id, fingerprint) do nothing returning fingerprint`,
         [ctx.workspaceId, ctx.runId, d.document_id, d.version_id,
           ch.map((x) => x.seg), ch.map((x) => JSON.stringify(x.c.locator)), ch.map((x) => x.c.capability), ch.map((x) => x.c.subjectType),
           ch.map((x) => x.c.subjectKey), ch.map((x) => x.c.predicate), ch.map((x) => x.c.objectType ?? null), ch.map((x) => x.c.objectKey ?? null),
           ch.map((x) => JSON.stringify(x.c.value ?? null)),
           ch.map((x) => x.c.confidence), ch.map((x) => x.fp), ch.map((x) => x.c.subjectName ?? null), ch.map((x) => x.c.objectName ?? null)]);
       inserted += r.rowCount ?? 0;
+      for (const x of r.rows) fresh.add(x.fingerprint);
+    }
+    // Segments are rebuilt on every Understand pass; re-link existing claims of this version to the current segments
+    // (by fingerprint through the unique index — no join on locators, which degrades to nested loops on fresh data).
+    const relink = rows.filter((r) => r.seg && !fresh.has(r.fp)); // new claims were inserted with their segment
+    for (let s = 0; s < relink.length; s += 2000) {
+      const ch = relink.slice(s, s + 2000);
+      await cl.query(
+        `update claims c set segment_id = x.seg from unnest($2::text[], $3::uuid[]) as x(fp, seg)
+          where c.workspace_id = $1 and c.fingerprint = x.fp and c.segment_id is distinct from x.seg`,
+        [ctx.workspaceId, ch.map((r) => r.fp), ch.map((r) => r.seg)]);
     }
     // A previously-superseded version that became current again (file reverted): reactivate its claims.
-    await cl.query(`update claims set status = 'proposed' where version_id = $1 and status = 'superseded' and reviewed_by is null and fingerprint = any($2)`, [d.version_id, rows.map((r) => r.fp)]);
+    await cl.query(`update claims set status = 'proposed' where version_id = $1 and status = 'superseded' and reviewed_by is null and fingerprint in (select unnest($2::text[]))`, [d.version_id, rows.map((r) => r.fp)]);
     // Claims of this version no longer produced (extraction logic changed) are superseded, unless a human decided.
-    await cl.query(`update claims set status = 'superseded' where version_id = $1 and reviewed_by is null and status <> 'superseded' and not (fingerprint = any($2))`, [d.version_id, rows.map((r) => r.fp)]);
+    await cl.query(`update claims set status = 'superseded' where version_id = $1 and reviewed_by is null and status <> 'superseded' and fingerprint not in (select unnest($2::text[]))`, [d.version_id, rows.map((r) => r.fp)]);
     // Human decisions carry over to identical assertions in the new version.
     await cl.query(
       `update claims n set status = o.status, reviewed_by = o.reviewed_by, reviewed_at = o.reviewed_at

@@ -4,7 +4,8 @@ import path from "node:path";
 import { q, one, tx } from "../../db";
 import { parseFile } from "../../ingest/parse";
 import type { ParsedDocument } from "../../ingest/types";
-import { redactDocument } from "../../intelligence/redact";
+import { redactDocument, redactText } from "../../intelligence/redact";
+import { isInside } from "../../paths";
 import { scanDocument } from "../../intelligence/safety";
 import { classifyDocument } from "../../intelligence/classify";
 import { validateSkillPackage, looksLikeSkillPackage } from "../../intelligence/skill-package";
@@ -45,6 +46,11 @@ export async function understandStage(ctx: RunContext): Promise<StageResult> {
 
 async function understandOne(ctx: RunContext, d: { document_id: string; version_id: string; rel_path: string; file_name: string }) {
   const abs = path.join(ctx.rootPath, d.rel_path);
+  // Re-check containment right before reading: a file swapped for a symlink after Discover must not escape the root.
+  if (!isInside(ctx.rootPath, abs)) {
+    await setDocStatus(ctx, d, "rejected", `${d.rel_path} now resolves outside the authorized evidence folder (symbolic link or moved file) and was not read. Replace it with a regular file inside the folder and re-run.`);
+    return;
+  }
   let buf: Buffer;
   try { buf = fs.readFileSync(abs); } catch (e) {
     await setDocStatus(ctx, d, "unreadable", `The file could not be read from the evidence folder (${(e as NodeJS.ErrnoException).code ?? "error"}). Check permissions and re-run.`);
@@ -64,11 +70,13 @@ async function understandOne(ctx: RunContext, d: { document_id: string; version_
   if (looksLikeSkillPackage(buf, d.file_name)) {
     const v = validateSkillPackage(buf);
     if (!v.ok) {
-      await setDocStatus(ctx, d, "rejected", `Invalid developer skill assessment package: ${v.errors.join("; ")}. Fix the manifest and re-run the build.`);
+      await setDocStatus(ctx, d, "rejected", `Invalid developer skill assessment package: ${redactText(v.errors.join("; "))}. Fix the manifest and re-run the build.`);
       return;
     }
     classification = "skill_package";
-    packageInfo = v.summary;
+    // Only manifest metadata is kept, and it is redacted like any other document text.
+    const sm = v.summary!;
+    packageInfo = { name: redactText(sm.name), version: redactText(sm.version), checks: sm.checks, maps: sm.maps.slice(0, 200).map((m) => redactText(m).slice(0, 64)) };
   }
   const flags = {
     redactions: redactions.map((r) => ({ type: r.type, count: r.count })),

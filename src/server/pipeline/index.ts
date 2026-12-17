@@ -172,8 +172,8 @@ async function execute(runId: string, opts: RunOptions): Promise<{ status: strin
 }
 
 /** Run detail for the UI: run, stages, capability runs and per-document statuses. */
-export async function getRunDetail(runId: string, workspaceId: string) {
-  const run = await one(`select r.*, e.label as root_label, e.path as root_path from pipeline_runs r join evidence_roots e on e.id = r.root_id where r.id = $1 and r.workspace_id = $2`, [runId, workspaceId]);
+export async function getRunDetail(runId: string, workspaceId: string, opts: { includeRootPath?: boolean } = {}) {
+  const run = await one(`select r.*, e.label as root_label, case when $3 then e.path end as root_path from pipeline_runs r join evidence_roots e on e.id = r.root_id where r.id = $1 and r.workspace_id = $2`, [runId, workspaceId, !!opts.includeRootPath]);
   if (!run) throw new HttpError(404, "Run not found.");
   const [stages, capabilities, documents] = await Promise.all([
     q(`select stage, ordinal, status, stats, message, started_at, finished_at from pipeline_stages where run_id = $1 order by ordinal`, [runId]),

@@ -131,8 +131,17 @@ export function findGaps(model: Model): GapDraft[] {
   const ref = referenceDate();
   const out: GapDraft[] = [];
   const ents = [...model.entities.values()].filter((e) => !e.referencedOnly);
-  const relsFrom = (e: EntityModel, type: string) => [...model.rels.values()].filter((r) => r.src === e && r.type === type);
-  const relsTo = (e: EntityModel, type: string) => [...model.rels.values()].filter((r) => r.dst === e && r.type === type);
+  // Adjacency indexes built once (per-entity scans over all relationships are quadratic on large estates).
+  const outIdx = new Map<EntityModel, Map<string, any[]>>();
+  const inIdx = new Map<EntityModel, Map<string, any[]>>();
+  const push = (idx: Map<EntityModel, Map<string, any[]>>, e: EntityModel, type: string, r: any) => {
+    let m = idx.get(e); if (!m) idx.set(e, (m = new Map()));
+    let l = m.get(type); if (!l) m.set(type, (l = []));
+    l.push(r);
+  };
+  for (const r of model.rels.values()) { push(outIdx, r.src, r.type, r); push(inIdx, r.dst, r.type, r); }
+  const relsFrom = (e: EntityModel, type: string): (typeof model.rels extends Map<any, infer R> ? R : never)[] => outIdx.get(e)?.get(type) ?? [];
+  const relsTo = (e: EntityModel, type: string): (typeof model.rels extends Map<any, infer R> ? R : never)[] => inIdx.get(e)?.get(type) ?? [];
   const label = (e: EntityModel) => `${ENTITY_TYPE_LABELS[e.type as EntityType] ?? e.type} ${e.name}`;
   const add = (type: string, e: EntityModel | null, description: string, severity: string, key?: string) => out.push({ type, entity: e, description, severity, key: key ?? `${type}:${e ? `${e.type}:${e.key}` : ""}` });
 
@@ -207,20 +216,25 @@ async function detectGaps(ctx: RunContext, model: Model, ids: Map<string, string
   let created = 0;
   const fps: string[] = [];
   const byType: Record<string, number> = {};
+  const rows = drafts.map((g) => {
+    byType[g.type] = (byType[g.type] ?? 0) + 1;
+    const fp = sha256(g.key);
+    fps.push(fp);
+    return { entity_id: g.entity ? ids.get(`${g.entity.type}|${g.entity.key}`) ?? null : null, gap_type: g.type, description: g.description, severity: g.severity, fingerprint: fp };
+  });
   await tx(async (c) => {
-    for (const g of drafts) {
-      const fp = sha256(g.key);
-      fps.push(fp);
-      byType[g.type] = (byType[g.type] ?? 0) + 1;
+    for (let i = 0; i < rows.length; i += 1000) {
       const r = await c.query(
-        `insert into evidence_gaps(workspace_id, entity_id, gap_type, description, severity, fingerprint, detected_run_id) values ($1,$2,$3,$4,$5,$6,$7)
+        `insert into evidence_gaps(workspace_id, entity_id, gap_type, description, severity, fingerprint, detected_run_id)
+         select $1, x.entity_id, x.gap_type, x.description, x.severity, x.fingerprint, $3
+           from jsonb_to_recordset($2::jsonb) as x(entity_id uuid, gap_type text, description text, severity text, fingerprint text)
          on conflict (workspace_id, fingerprint) do update set description = excluded.description, severity = excluded.severity, entity_id = coalesce(excluded.entity_id, evidence_gaps.entity_id),
            status = 'open', resolved_at = null
          returning (xmax = 0) as inserted`,
-        [ctx.workspaceId, g.entity ? ids.get(`${g.entity.type}|${g.entity.key}`) ?? null : null, g.type, g.description, g.severity, fp, ctx.runId]);
-      if (r.rows[0].inserted) created++;
+        [ctx.workspaceId, JSON.stringify(rows.slice(i, i + 1000)), ctx.runId]);
+      created += r.rows.filter((x: any) => x.inserted).length;
     }
-    await c.query(`update evidence_gaps set status = 'resolved', resolved_at = now() where workspace_id = $1 and status = 'open' and not (fingerprint = any($2))`, [ctx.workspaceId, fps]);
+    await c.query(`update evidence_gaps set status = 'resolved', resolved_at = now() where workspace_id = $1 and status = 'open' and fingerprint not in (select unnest($2::text[]))`, [ctx.workspaceId, fps]);
   });
   const resolved = await one<{ n: number }>(`select count(*)::int as n from evidence_gaps where workspace_id = $1 and status = 'resolved' and resolved_at >= $2`, [ctx.workspaceId, ctx.startedAt]);
   const open = await one<{ n: number }>(`select count(*)::int as n from evidence_gaps where workspace_id = $1 and status = 'open'`, [ctx.workspaceId]);

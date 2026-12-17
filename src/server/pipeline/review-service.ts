@@ -1,5 +1,6 @@
 // Evidence roots, run listing and the human review queue (claims, conflicts, unknown relationships).
 // Human decisions are final: claims get reviewed_by/reviewed_at, which every pipeline stage respects on reruns.
+import { likePattern } from "../estate/common";
 import { one, q, tx, type Queryable } from "../db";
 import { HttpError } from "../auth";
 import { audit } from "../audit";
@@ -95,7 +96,7 @@ export async function listClaims(workspaceId: string, opts: { status?: string; l
   const status = opts.status ?? "proposed";
   const params: unknown[] = [workspaceId, status, Math.min(opts.limit ?? 100, 500), opts.offset ?? 0];
   let where = `c.workspace_id = $1 and c.status = $2 and d.current_version_id = c.version_id and d.status = 'active'`;
-  if (opts.q) { params.push(`%${opts.q}%`); where += ` and (c.subject_key ilike $${params.length} or c.subject_name ilike $${params.length} or c.predicate ilike $${params.length} or c.value::text ilike $${params.length})`; }
+  if (opts.q) { params.push(likePattern(opts.q.slice(0, 200))); where += ` and (c.subject_key ilike $${params.length} or c.subject_name ilike $${params.length} or c.predicate ilike $${params.length} or c.value::text ilike $${params.length})`; }
   if (opts.maxConfidence !== undefined) { params.push(opts.maxConfidence); where += ` and c.confidence <= $${params.length}`; }
   const rows = await q(`select ${CLAIM_COLS}, count(*) over() as total ${CLAIM_JOIN} where ${where} order by c.confidence, c.subject_type, c.subject_key, c.predicate limit $3 offset $4`, params);
   return { total: Number(rows[0]?.total ?? 0), claims: rows.map(({ total, ...r }) => r) };

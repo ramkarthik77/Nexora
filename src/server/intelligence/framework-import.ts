@@ -79,24 +79,31 @@ async function importOne(workspaceId: string, documentId: string, docVersionId: 
 const TOPIC_RULES: { re: RegExp; label: string; entityTypes: string[]; docClasses: string[] }[] = [
   { re: /\b(owner(ship)?|accountab|responsib)/i, label: "ownership", entityTypes: ["application"], docClasses: ["application_inventory", "ownership_matrix"] },
   { re: /\b(inventor|asset|websites?|site)\b/i, label: "inventory", entityTypes: ["website", "application"], docClasses: ["website_inventory", "application_inventory"] },
-  { re: /\b(waf|web application firewall|blocking mode)/i, label: "WAF", entityTypes: ["waf", "website"], docClasses: ["waf_policy", "cdn_config"] },
+  { re: /\b(waf|web application firewall|blocking mode|bot|rate limit|rate control)/i, label: "WAF", entityTypes: ["waf", "website"], docClasses: ["waf_policy", "cdn_config"] },
   { re: /\b(cdn|edge|origin|caching|cache)/i, label: "CDN / edge", entityTypes: ["cdn", "website"], docClasses: ["cdn_config", "architecture"] },
-  { re: /\b(dispatcher|filter|publish tier|querybuilder|invalidation)/i, label: "dispatcher", entityTypes: ["dispatcher"], docClasses: ["dispatcher_config", "architecture"] },
+  { re: /\b(dispatcher|filter|publish tier|querybuilder|invalidation|crxde|crx)/i, label: "dispatcher", entityTypes: ["dispatcher"], docClasses: ["dispatcher_config", "architecture"] },
   { re: /\b(tls|certificate|ssl|https)/i, label: "TLS / certificates", entityTypes: ["certificate"], docClasses: ["certificates", "cdn_config"] },
   { re: /\b(privileged|administrator|admin|mfa|multi.?factor|access review|group membership)/i, label: "privileged access", entityTypes: ["privileged_account"], docClasses: ["privileged_access"] },
-  { re: /\b(service (account|identit)|secret|credential|rotat|vault)/i, label: "service identities", entityTypes: ["service_identity"], docClasses: ["service_identities"] },
+  { re: /\b(service (account|identit)|secret|credential|rotat|vault|\bkeys?\b)/i, label: "service identities", entityTypes: ["service_identity"], docClasses: ["service_identities"] },
   { re: /\b(vulnerab|scan|patch|cve|hotfix|service pack)/i, label: "vulnerabilities", entityTypes: ["vulnerability"], docClasses: ["vulnerability_scan", "environment_inventory"] },
-  { re: /\b(dependenc|librar|supply.?chain|sbom)/i, label: "dependencies", entityTypes: ["library", "repository"], docClasses: ["dependency_manifest", "vulnerability_scan"] },
+  { re: /\b(dependenc|librar|supply.?chain|sbom|lockfile|packages?)/i, label: "dependencies", entityTypes: ["library", "repository"], docClasses: ["dependency_manifest", "vulnerability_scan"] },
   { re: /\b(code|pipeline|quality|build|secure development|repositor)/i, label: "engineering", entityTypes: ["repository"], docClasses: ["repository_inventory", "cloud_program_export"] },
   { re: /\b(integration|api|interface)/i, label: "integrations", entityTypes: ["integration"], docClasses: ["integration"] },
-  { re: /\b(monitor|logging|alert|synthetic|availability)/i, label: "monitoring", entityTypes: ["monitor"], docClasses: ["monitoring", "alert_evidence"] },
+  { re: /\b(monitor|logging|alert|synthetic|availability|siem|event forwarding)/i, label: "monitoring", entityTypes: ["monitor"], docClasses: ["monitoring", "alert_evidence"] },
   { re: /\b(incident|escalat|runbook|on.?call)/i, label: "incident response", entityTypes: ["runbook"], docClasses: ["runbook"] },
   { re: /\b(backup|recover|restore|rto|rpo|disaster|failover|resilien)/i, label: "recovery", entityTypes: ["recovery_plan"], docClasses: ["recovery_plan"] },
-  { re: /\b(environment|segregat|author|release)/i, label: "environments", entityTypes: ["environment"], docClasses: ["environment_inventory", "cloud_program_export"] },
+  { re: /\b(environment|segregat|author|release|preview|non.?production|isolation)/i, label: "environments", entityTypes: ["environment"], docClasses: ["environment_inventory", "cloud_program_export"] },
   { re: /\b(dns|domain management|registrar|zone)/i, label: "DNS", entityTypes: ["dns_zone"], docClasses: ["dns"] },
-  { re: /\b(vendor|third.?party|supplier)/i, label: "third parties", entityTypes: ["external_service"], docClasses: ["integration"] },
+  { re: /\b(vendor|third.?party|supplier|contract)/i, label: "third parties", entityTypes: ["external_service"], docClasses: ["integration"] },
 ];
-const MAX_ENTITIES_PER_CONTROL = 25;
+const MAX_ENTITIES_PER_CONTROL = 8;
+const MAX_DOCS_PER_CONTROL = 3;
+const MAX_TOPICS_PER_CONTROL = 2;
+const MIN_TOPIC_SCORE = 2;
+function topicScore(re: RegExp, text: string) {
+  if (!text) return 0;
+  return text.match(new RegExp(re.source, "gi"))?.length ?? 0;
+}
 
 export async function mapControls(d: EstateData, versionIds: string[]) {
   if (!versionIds.length) return { mappings_proposed: 0 };
@@ -111,6 +118,11 @@ export async function mapControls(d: EstateData, versionIds: string[]) {
   }
   const tracker = auxRecords(d.auxClaims("evidence_item"));
   const checks = d.auxClaims("skill_package").filter((c) => c.predicate === "check");
+  const risky = new Set((await q<{ id: string }>(
+    `select fe.entity_id as id from finding_entities fe join findings f on f.id = fe.finding_id
+      where f.workspace_id = $1 and f.duplicate_of is null and f.status in ('discovered','reviewed','confirmed')
+     union select o.entity_id from policy_evaluations pe join observations o on o.id = pe.observation_id
+      where pe.workspace_id = $1 and pe.verdict = 'violation' and o.entity_id is not null`, [d.workspaceId])).map((x) => x.id));
   const rows: { control_id: string; entity_id: string | null; claim_id: string | null; document_id: string | null; rationale: string }[] = [];
   for (const ct of controls) {
     const id = ct.original_id.toLowerCase();
@@ -126,19 +138,27 @@ export async function mapControls(d: EstateData, versionIds: string[]) {
       const v = c.value as any;
       if ([v?.maps ?? []].flat().some((m: string) => clean(m).toLowerCase() === id)) rows.push({ control_id: ct.id, entity_id: null, claim_id: c.id, document_id: null, rationale: `Skill package check ${v.id} "${v.title}" maps to ${ct.original_id}.` });
     }
-    // 3. Topic rules on the control text → source documents and estate records.
+    // 3. Topic rules, scored on the control's own wording. Only the strongest topics map, and only a few
+    //    documents and the most relevant estate records (those with open findings / policy violations first).
+    const scored = TOPIC_RULES.map((r) => ({ r, score: topicScore(r.re, ct.title) * 2 + topicScore(r.re, ct.description ?? "") + topicScore(r.re, (ct.evidence_hints ?? []).join(" ")) * 1.5 }))
+      .filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+    // Strong topics map; with none, the single best weak match maps (still only proposed, for human review).
+    const strong = scored.filter((x) => x.score >= MIN_TOPIC_SCORE).slice(0, MAX_TOPICS_PER_CONTROL);
+    const chosen = strong.length ? strong : scored.slice(0, 1);
     const seenDocs = new Set<string>();
-    for (const r of TOPIC_RULES.filter((x) => x.re.test(text))) {
-      for (const cls of r.docClasses) for (const docId of (docsByClass.get(cls) ?? []).slice(0, 4)) {
-        if (seenDocs.has(docId)) continue;
-        seenDocs.add(docId);
-        rows.push({ control_id: ct.id, entity_id: null, claim_id: null, document_id: docId, rationale: `Document classified as ${cls.replace(/_/g, " ")} matches the control topic (${r.label}).` });
+    let docs = 0, ents = 0;
+    for (const { r, score } of chosen) {
+      for (const cls of r.docClasses) for (const docId of docsByClass.get(cls) ?? []) {
+        if (docs >= MAX_DOCS_PER_CONTROL || seenDocs.has(docId)) continue;
+        seenDocs.add(docId); docs++;
+        rows.push({ control_id: ct.id, entity_id: null, claim_id: null, document_id: docId, rationale: `Document classified as ${cls.replace(/_/g, " ")} matches the control topic (${r.label}; relevance ${score.toFixed(1)}).` });
       }
-      let n = 0;
-      for (const t of r.entityTypes) for (const e of d.byType(t)) {
-        if (n >= MAX_ENTITIES_PER_CONTROL) break;
-        n++;
-        rows.push({ control_id: ct.id, entity_id: e.id, claim_id: null, document_id: null, rationale: `${e.type.replace(/_/g, " ")} "${e.name}" is in scope of this control's topic (${r.label}).` });
+      const cands = r.entityTypes.flatMap((t) => d.byType(t)).sort((a, b) => (risky.has(b.id) ? 1 : 0) - (risky.has(a.id) ? 1 : 0));
+      for (const e of cands) {
+        if (ents >= MAX_ENTITIES_PER_CONTROL) break;
+        ents++;
+        rows.push({ control_id: ct.id, entity_id: e.id, claim_id: null, document_id: null,
+          rationale: `${e.type.replace(/_/g, " ")} "${e.name}" is in scope of this control's topic (${r.label})${risky.has(e.id) ? " and has open findings or policy violations" : ""}.` });
       }
     }
   }
@@ -151,8 +171,16 @@ export async function mapControls(d: EstateData, versionIds: string[]) {
        on conflict do nothing returning id`, [d.workspaceId, JSON.stringify(rows.slice(i, i + 1000))]);
     inserted += r.length;
   }
+  // Undecided rule mappings this run no longer proposes are withdrawn; human-decided mappings are never touched.
+  const pruned = await q(
+    `delete from control_mappings m where m.workspace_id = $1 and m.origin = 'rule' and m.status = 'proposed' and m.decided_by is null
+        and m.control_id in (select id from controls where workspace_id = $1 and framework_version_id = any($3::uuid[]))
+        and not exists (select 1 from jsonb_to_recordset($2::jsonb) as x(control_id uuid, entity_id uuid, claim_id uuid, document_id uuid)
+                         where x.control_id = m.control_id and x.entity_id is not distinct from m.entity_id
+                           and x.claim_id is not distinct from m.claim_id and x.document_id is not distinct from m.document_id)
+      returning m.id`, [d.workspaceId, JSON.stringify(rows), versionIds]);
   const unmapped = await one<{ n: number }>(`select count(*)::int as n from controls c where c.workspace_id = $1 and c.framework_version_id = any($2::uuid[]) and not exists (select 1 from control_mappings m where m.control_id = c.id)`, [d.workspaceId, versionIds]);
-  return { mappings_proposed: rows.length, mappings_new: inserted, controls_without_evidence: unmapped!.n };
+  return { mappings_proposed: rows.length, mappings_new: inserted, mappings_withdrawn: pruned.length, controls_without_evidence: unmapped!.n };
 }
 
 /** Default assessment per active framework version; control_results seeded as not_assessed with engine suggestions. */

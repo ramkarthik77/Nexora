@@ -133,7 +133,7 @@ export async function persistObservations(workspaceId: string, obs: Observation[
       ids.push(...rows.map((r) => r.id));
     }
     // Observations no longer produced (entity gone stale / contract no longer applicable) are removed.
-    await q(`delete from observations where workspace_id = $1 and not (id = any($2::uuid[]))`, [workspaceId, ids], c);
+    await q(`delete from observations where workspace_id = $1 and id not in (select unnest($2::uuid[]))`, [workspaceId, ids], c);
     const policies = await q<{ id: string; contract: string; expected: any }>(`select id, contract, expected from control_policies where workspace_id = $1 and active`, [workspaceId], c);
     const all = await q<{ id: string; contract: string; observed: any }>(`select id, contract, observed from observations where workspace_id = $1`, [workspaceId], c);
     await q(`delete from policy_evaluations where workspace_id = $1`, [workspaceId], c);

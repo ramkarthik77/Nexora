@@ -103,7 +103,7 @@ export async function discoverStage(ctx: RunContext): Promise<StageResult> {
 
   // Documents that disappeared from the folder: keep history, mark missing, supersede their claims.
   const gone = await q<{ id: string }>(
-    `select id from documents where workspace_id = $1 and root_id = $2 and status <> 'missing' and not (id = any($3::uuid[]))`,
+    `select id from documents where workspace_id = $1 and root_id = $2 and status <> 'missing' and id not in (select unnest($3::uuid[]))`,
     [ctx.workspaceId, ctx.rootId, [...seen]]);
   for (const g of gone) {
     await tx(async (c) => {
@@ -119,18 +119,22 @@ export async function discoverStage(ctx: RunContext): Promise<StageResult> {
     `with cur as (
        select d.id, d.rel_path, d.first_seen_at, v.content_hash from documents d join document_versions v on v.id = d.current_version_id
         where d.workspace_id = $1 and d.status = 'active'),
-     ranked as (select id, content_hash, first_value(id) over (partition by content_hash order by first_seen_at, rel_path) as canonical from cur)
-     select id, canonical from ranked where id <> canonical`, [ctx.workspaceId]);
+     ranked as (select id, content_hash, first_value(id) over (partition by content_hash
+         order by (first_seen_at < (select started_at from pipeline_runs where id = $2)) desc,  -- already known before this run
+                  (rel_path ~* '(copy|archive|backup|\(\d+\))') asc,                          -- prefer the original over copies
+                  length(rel_path) - length(replace(rel_path, '/', '')), rel_path) as canonical from cur)
+     select id, canonical from ranked where id <> canonical`, [ctx.workspaceId, ctx.runId]);
   const dupIds = new Set(dups.map((d) => d.id));
   for (const d of dups) {
     const canon = await one<{ rel_path: string }>(`select rel_path from documents where id = $1`, [d.canonical]);
     await q(`update documents set processing_status = 'duplicate', duplicate_of = $2, processing_message = $3 where id = $1`, [d.id, d.canonical, `Exact duplicate of ${canon?.rel_path}; intelligence is taken from that document only.`]);
-    await q(`update claims set status = 'superseded' where document_id = $1 and status in ('proposed','conflicting') and reviewed_by is null`, [d.id]);
+    // The canonical copy carries identical content, so every engine-made claim of the duplicate is superseded.
+    await q(`update claims set status = 'superseded' where document_id = $1 and status in ('proposed','conflicting','confirmed') and reviewed_by is null`, [d.id]);
     await q(`update pipeline_run_documents set status = 'duplicate', message = 'Exact duplicate; not extracted twice', process = false where run_id = $1 and document_id = $2`, [ctx.runId, d.id]);
     stats.duplicates++;
   }
   // A document that stopped being a duplicate becomes processable again.
-  await q(`update documents set duplicate_of = null, processing_status = 'pending' where workspace_id = $1 and processing_status = 'duplicate' and not (id = any($2::uuid[]))`, [ctx.workspaceId, [...dupIds]]);
+  await q(`update documents set duplicate_of = null, processing_status = 'pending' where workspace_id = $1 and processing_status = 'duplicate' and id not in (select unnest($2::uuid[]))`, [ctx.workspaceId, [...dupIds]]);
 
   // Which documents need Understand/Extract in this run.
   await q(
@@ -139,7 +143,9 @@ export async function discoverStage(ctx: RunContext): Promise<StageResult> {
       where rd.run_id = $1 and d.id = rd.document_id and rd.status = 'pending'
         and ($2 = 'full' or rd.change in ('new','changed','restored')
              or d.processing_status = 'pending'
-             or (d.processing_status = 'parsed' and not exists (select 1 from document_content dc where dc.version_id = d.current_version_id)))`,
+             or (d.processing_status = 'parsed' and not exists (select 1 from document_content dc where dc.version_id = d.current_version_id))
+             -- interrupted earlier (cancel, crash, failure): understood but never extracted for this version
+             or (d.processing_status = 'parsed' and not exists (select 1 from pipeline_run_documents x where x.document_id = d.id and x.version_id = d.current_version_id and x.status = 'extracted')))`,
     [ctx.runId, ctx.mode]);
   await q(`update pipeline_run_documents set status = 'skipped', message = 'Unchanged since the last build' where run_id = $1 and status = 'pending' and not process`, [ctx.runId]);
   const tp = await one<{ n: number }>(`select count(*)::int as n from pipeline_run_documents where run_id = $1 and process`, [ctx.runId]);
