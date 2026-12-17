@@ -18,13 +18,25 @@ export interface ClaimedJob { id: string; kind: string; payload: any; attempts: 
 
 /** Atomically claim the next runnable job. Expired leases (crashed workers) become claimable again. */
 export async function claimJob(workerId = WORKER_ID): Promise<ClaimedJob | null> {
+  // A job whose worker crashed after its final attempt must not crash-loop forever: fail it, and its pipeline run.
+  const exhausted = await q<{ id: string; payload: any }>(
+    `update jobs set status = 'failed', locked_by = null, locked_until = null, updated_at = now(),
+            last_error = coalesce(last_error, 'Worker stopped responding on every attempt (crashed or killed).')
+      where status = 'running' and locked_until < now() and attempts >= max_attempts
+      returning id, payload`);
+  for (const j of exhausted) {
+    if (j.payload?.runId) {
+      await q(`update pipeline_runs set status = 'failed', error = 'The background worker stopped responding on every attempt; no further retries.', finished_at = now()
+                where id = $1 and status in ('queued','running','cancelling')`, [j.payload.runId]);
+    }
+  }
   return one<ClaimedJob>(
     `update jobs set status = 'running', locked_by = $1, locked_until = now() + ($2 || ' seconds')::interval,
             attempts = attempts + 1, updated_at = now()
       where id = (
         select id from jobs
          where (status = 'queued' and run_after <= now())
-            or (status = 'running' and locked_until < now())
+            or (status = 'running' and locked_until < now() and attempts < max_attempts)
          order by created_at
          for update skip locked limit 1)
       returning id, kind, payload, attempts, workspace_id`,
