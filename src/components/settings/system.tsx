@@ -52,7 +52,7 @@ export function SystemView() {
   const s = data ? STATUS[data.status] : null;
   return (
     <div data-testid="settings-system">
-      <PageHeader eyebrow="Settings" title="System" description="Live health of this STRATUM installation: database, migrations, background worker and build information. Also available unauthenticated at GET /api/health."
+      <PageHeader eyebrow="Settings" title="System" description="Live health of this STRATUM installation: database, migrations, background worker and build information. Also available at GET /api/health (status only when unauthenticated)."
         actions={<Button size="sm" variant="secondary" onClick={load} disabled={loading} data-testid="health-refresh"><RefreshCw className={cn(loading && "animate-spin")} />Re-check</Button>} />
       {error && <p role="alert" className="mb-4 rounded-lg border border-critical/30 bg-critical/10 px-3 py-2 text-[13px] text-critical">{error}</p>}
       {!data ? <div className="grid gap-3 md:grid-cols-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28" />)}</div> : (

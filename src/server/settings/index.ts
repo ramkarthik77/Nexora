@@ -167,9 +167,9 @@ export async function setFrameworkVersionStatus(actor: SessionUser, versionId: s
 // ───────────────────────── Jobs ─────────────────────────
 export async function jobStatus(workspaceId: string) {
   const [counts, jobs, runs] = await Promise.all([
-    q<any>(`select status, count(*)::int n from jobs where workspace_id = $1 or workspace_id is null group by status`, [workspaceId]),
+    q<any>(`select status, count(*)::int n from jobs where workspace_id = $1 group by status`, [workspaceId]),
     q<any>(`select id, kind, status, attempts, max_attempts, last_error, locked_by, locked_until, run_after, created_at, updated_at, payload->>'runId' as run_id
-       from jobs where workspace_id = $1 or workspace_id is null order by updated_at desc limit 100`, [workspaceId]),
+       from jobs where workspace_id = $1 order by updated_at desc limit 100`, [workspaceId]),
     q<any>(`select r.id, r.status, r.current_stage, r.mode, r.stats, r.error, r.created_at, r.started_at, r.finished_at, er.label as root,
         coalesce((select json_agg(json_build_object('stage', s.stage, 'status', s.status, 'message', s.message) order by s.ordinal) from pipeline_stages s where s.run_id = r.id), '[]') as stages
        from pipeline_runs r join evidence_roots er on er.id = r.root_id where r.workspace_id = $1 order by r.created_at desc limit 20`, [workspaceId]),
@@ -181,7 +181,11 @@ export async function retryJob(actor: SessionUser, jobId: string) {
   requireAdmin(actor);
   const r = await one<{ id: string; kind: string }>(`update jobs set status = 'queued', attempts = 0, run_after = now(), locked_by = null, locked_until = null, updated_at = now()
      where id = $1 and workspace_id = $2 and status in ('failed','cancelled') returning id, kind`, [jobId, actor.workspaceId]);
-  if (!r) throw new HttpError(409, "Only failed or cancelled jobs in this workspace can be retried.");
+  if (!r) {
+    const exists = await one(`select 1 from jobs where id = $1 and workspace_id = $2`, [jobId, actor.workspaceId]);
+    if (!exists) throw new HttpError(404, "Job not found.");
+    throw new HttpError(409, "Only failed or cancelled jobs can be retried.");
+  }
   await audit({ workspaceId: actor.workspaceId, userId: actor.id, action: "job.retried", targetType: "job", targetId: jobId, details: { kind: r.kind } });
   return { ok: true };
 }
@@ -193,13 +197,15 @@ export const AuditQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(100000).default(1), pageSize: z.coerce.number().int().min(10).max(200).default(50),
 });
 
+const likeEsc = (t: string) => `%${t.replace(/[\\%_]/g, (m) => "\\" + m)}%`;
+
 export async function queryAudit(actor: SessionUser, query: z.infer<typeof AuditQuerySchema>) {
   requireAdmin(actor);
   const params: unknown[] = [actor.workspaceId];
   const where = ["a.workspace_id = $1"];
   if (query.action) { params.push(query.action); where.push(`a.action = $${params.length}`); }
-  if (query.actor) { params.push(`%${query.actor}%`); where.push(`(u.email ilike $${params.length} or u.name ilike $${params.length})`); }
-  if (query.q) { params.push(`%${query.q}%`); where.push(`(a.target_id ilike $${params.length} or a.details::text ilike $${params.length} or a.target_type ilike $${params.length})`); }
+  if (query.actor) { params.push(likeEsc(query.actor)); where.push(`(u.email ilike $${params.length} or u.name ilike $${params.length})`); }
+  if (query.q) { params.push(likeEsc(query.q)); where.push(`(a.target_id ilike $${params.length} or a.details::text ilike $${params.length} or a.target_type ilike $${params.length})`); }
   if (query.from) { params.push(query.from); where.push(`a.created_at >= $${params.length}::date`); }
   if (query.to) { params.push(query.to); where.push(`a.created_at < $${params.length}::date + 1`); }
   const total = (await one<{ n: number }>(`select count(*)::int n from audit_log a left join users u on u.id = a.user_id where ${where.join(" and ")}`, params))!.n;

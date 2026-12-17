@@ -29,7 +29,7 @@ export async function listAssessments(workspaceId: string) {
        left join entities e on e.id = a.scope_entity_id and e.workspace_id = a.workspace_id
        left join users u on u.id = a.created_by
        left join control_results r on r.assessment_id = a.id
-      where a.workspace_id = $1 group by a.id, v.version_no, f.id, e.name, e.type, u.name order by a.created_at desc`, [workspaceId]);
+      where a.workspace_id = $1 group by a.id, v.version_no, f.id, e.name, e.type, u.name order by a.created_at desc limit 500`, [workspaceId]);
   return rows.map(({ outcomes, ...r }) => ({ ...r, rollup: rollup(outcomes) }));
 }
 

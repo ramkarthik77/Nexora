@@ -13,12 +13,12 @@ import { q } from "../db";
 export type Semantics = "dep" | "prov" | "owner" | "doc" | "part";
 
 const OWNER = /(^|_)(owned_by|owns|owner|managed_by|manages|maintained_by|maintains|responsible|accountable|supported_by|supports_team|steward|custodian|assigned_to|has_owner|business_owner|technical_owner)($|_)/;
-const DOC = /(documented|documents|runbook|recovery|recovered|monitored|monitors|alerts?_to|alerting|covered_by|covers|evidenced|evidence|describes|described|backed_up|has_backup|backup|tested_by|assessed_by|mapped_to|references|mentions|identified_by|affects|vulnerable|has_finding|has_vulnerability)/;
-const PROV = /^(serves|hosts|routes_to|fronts|protects|provides|supplies|caches|terminates_tls_for|resolves|resolves_to_service|issues|exposes|powers|feeds|publishes_to|delivers|backs|load_balances|proxies)$/;
+const DOC = /(documented|documents|runbook|recovery|recovered|monitored|monitors|alerts?_to|alerting|covered_by|covers|evidenced|evidence|describes|described|backed_up|has_backup|backup|tested_by|assessed_by|mapped_to|references|mentions|identified_by|affects|vulnerable|has_finding|has_vulnerability|raised_by|alerted_by)/;
+const PROV = /^(serves|hosts|hosts_website|routes_to|fronts|protects|provides|supplies|caches|terminates_tls_for|resolves|resolves_to_service|issues|exposes|powers|feeds|publishes_to|delivers|backs|load_balances|proxies)$/;
 /** Containment: whole → part ("down") or part → whole ("up"). */
 const PART_DOWN = /^(contains|includes|has|has_[a-z_]+|parent_of|groups)$/;
 const PART_UP = /^(part_of|belongs_to|member_of|child_of|component_of|tier_of|grouped_in)$/;
-const DEP = /^(depends_on|uses|uses_[a-z_]+|calls|consumes|hosted_on|hosted_by|runs_on|deployed_on|deployed_to|deployed_in|served_by|routes_through|routed_through|fronted_by|behind|protected_by|cached_by|uses_certificate|secured_by|resolves_via|resolved_by|stored_in|backed_by|integrates_with|authenticates_via|authenticates_with|connects_to|in_environment|in_region|located_in|built_from|sourced_from|implements|instance_of|runs|on_platform|uses_platform|requires|relies_on|terminates_at|pulls_from|reads_from|writes_to|sends_to|delegates_to|library_of)$/;
+const DEP = /^(depends_on|uses|uses_[a-z_]+|calls|consumes|hosted_on|hosted_by|runs_on|deployed_on|deployed_to|deployed_in|served_by|routes_through|routed_through|fronted_by|behind|protected_by|cached_by|uses_certificate|secured_by|resolves_via|resolved_by|stored_in|backed_by|integrates_with|authenticates_via|authenticates_with|connects_to|in_environment|in_region|located_in|built_from|sourced_from|implements|instance_of|runs|on_platform|uses_platform|requires|relies_on|terminates_at|pulls_from|reads_from|writes_to|sends_to|delegates_to|library_of|has_certificate)$/;
 
 /** Identity links: (application)-[has_baid]->(baid) — the BAID groups the application (BAID is the whole). */
 const GROUPED_BY = /^(has_baid|in_baid|identified_as_baid)$/;

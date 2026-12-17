@@ -2,11 +2,12 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@/server/auth";
 import { LoginForm } from "./login-form";
 import { BrandLockup } from "@/components/shell/logo";
+import { safeNext } from "@/lib/safe-redirect";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Sign in" };
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {
   if (await currentUser()) redirect("/overview");
   const { next } = await searchParams;
   return (
@@ -15,7 +16,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <div className="relative w-full max-w-sm">
         <h1 className="sr-only">Sign in to STRATUM</h1>
         <div className="mb-8"><BrandLockup /></div>
-        <LoginForm next={next && next.startsWith("/") && !next.startsWith("//") ? next : "/overview"} />
+        <LoginForm next={safeNext(next)} />
         <p className="mt-6 text-center text-xs text-fg-subtle">Local development authentication · Enterprise SSO is configured for production deployments.</p>
       </div>
     </main>

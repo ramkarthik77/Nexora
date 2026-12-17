@@ -41,7 +41,7 @@ export async function listInvestigations(workspaceId: string) {
     `select i.id, i.title, i.scenario, i.status, i.created_at, i.updated_at, i.target_entity_id, e.name as target_name, e.type as target_type,
             i.result->>'headline' as headline, i.result->'counts'->'total' as totals, i.result->'counts'->'confirmed' as confirmed, u.name as created_by_name
        from investigations i left join entities e on e.id = i.target_entity_id left join users u on u.id = i.created_by
-      where i.workspace_id = $1 order by i.created_at desc`, [workspaceId]);
+      where i.workspace_id = $1 order by i.created_at desc limit 500`, [workspaceId]);
 }
 
 export async function createInvestigation(workspaceId: string, userId: string, input: { entityId: string; scenario: InvestigationScenario; title?: string | null }) {

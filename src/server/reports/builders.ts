@@ -201,7 +201,7 @@ async function assessmentReport(ws: string, params: { frameworkVersionId?: strin
     const assessment = await one<any>(`select id, name, created_at from assessments where workspace_id = $1 and framework_version_id = $2 order by created_at desc limit 1`, [ws, v.id]);
     const secParams: unknown[] = [ws, v.id, assessment?.id ?? null];
     let secFilter = "";
-    if (params.sectionId) { secParams.push(params.sectionId); secFilter = `and (c.section_id = $4 or c.section_id in (select id from framework_sections where parent_id = $4))`; }
+    if (params.sectionId) { secParams.push(params.sectionId); secFilter = `and c.section_id in (with recursive sub as (select id, 0 as lvl from framework_sections where id = $4 and workspace_id = $1 and framework_version_id = $2 union all select s2.id, sub.lvl + 1 from framework_sections s2 join sub on s2.parent_id = sub.id where sub.lvl < 50) select id from sub)`; }
     const controls = await q<any>(`select c.id, c.original_id, c.title, s.original_id as section_ref, s.title as section_title, s.id as section_id,
         coalesce(r.outcome, 'not_assessed') outcome, r.suggested_outcome, r.rationale, r.decided_at, u.name as decided_by,
         (select count(*)::int from control_mappings m where m.control_id = c.id and m.status = 'approved') approved,

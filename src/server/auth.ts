@@ -56,6 +56,8 @@ export async function userFromToken(token: string | undefined): Promise<SessionU
     [sha256(token)],
   );
   if (!row) return null;
+  // Activity tracking for Settings → Users ("last seen"), throttled to one write per session per 5 minutes.
+  q(`update sessions set last_seen_at = now() where id = $1 and last_seen_at < now() - interval '5 minutes'`, [sha256(token)]).catch(() => undefined);
   return { id: row.id, email: row.email, name: row.name, workspaceId: row.workspace_id, workspaceName: row.workspace_name, role: row.role };
 }
 
@@ -66,6 +68,8 @@ export async function login(email: string, password: string): Promise<{ token: s
   if (!u || !ok) return null;
   const m = await one<any>(`select workspace_id from memberships where user_id = $1 order by created_at limit 1`, [u.id]);
   if (!m) return null;
+  // Opportunistic cleanup: expired sessions are never accepted (see userFromToken) and are purged here.
+  await q(`delete from sessions where expires_at < now()`);
   const token = await createSession(u.id, m.workspace_id);
   const user = await userFromToken(token);
   return user ? { token, user } : null;

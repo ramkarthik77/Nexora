@@ -35,7 +35,8 @@ export async function listFindings(workspaceId: string) {
        from findings f
        left join findings dup on dup.id = f.duplicate_of and dup.workspace_id = f.workspace_id
       where f.workspace_id = $1
-      order by case f.severity when 'critical' then 5 when 'high' then 4 when 'medium' then 3 when 'low' then 2 else 1 end desc, f.ref`,
+      order by case f.severity when 'critical' then 5 when 'high' then 4 when 'medium' then 3 when 'low' then 2 else 1 end desc, f.ref
+      limit 5000`,
     [workspaceId]);
   const now = new Date();
   return rows.map((r) => ({ ...r, domain_label: domainLabel(r.domain), sla_state: slaState(r, now) }));

@@ -109,7 +109,7 @@ describe("settings & administration", () => {
     await retryJob(f.admin, job[0].id);
     expect((await q(`select status, attempts from jobs where id = $1`, [job[0].id]))[0]).toMatchObject({ status: "queued", attempts: 0 });
     await expect(retryJob(f.admin, job[0].id)).rejects.toMatchObject({ status: 409 });
-    await expect(retryJob(f.outsider, job[0].id)).rejects.toMatchObject({ status: 409 });
+    await expect(retryJob(f.outsider, job[0].id)).rejects.toMatchObject({ status: 404 });
     expect((await jobStatus(f.ws)).jobs.some((j) => j.id === job[0].id)).toBe(true);
     await q(`delete from jobs where id = $1`, [job[0].id]);
   });

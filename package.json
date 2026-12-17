@@ -15,7 +15,8 @@
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
-    "verify": "npm run typecheck && npm test && npm run build"
+    "verify": "npm run typecheck && npm test && npm run build",
+    "build-intelligence": "tsx scripts/build-intelligence.ts"
   },
   "engines": {
     "node": ">=22"

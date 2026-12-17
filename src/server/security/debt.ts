@@ -19,7 +19,7 @@ export async function listDebt(workspaceId: string) {
             t.claim_id is not null as from_document, t.created_at, t.updated_at
        from tech_debt t left join entities e on e.id = t.entity_id and e.workspace_id = t.workspace_id
       where t.workspace_id = $1
-      order by case t.priority when 'critical' then 4 when 'high' then 3 when 'medium' then 2 else 1 end desc, t.ref`, [workspaceId]);
+      order by case t.priority when 'critical' then 4 when 'high' then 3 when 'medium' then 2 else 1 end desc, t.ref limit 2000`, [workspaceId]);
 }
 
 async function row(workspaceId: string, id: string, db?: Queryable, lock = false) {

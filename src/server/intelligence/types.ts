@@ -8,18 +8,24 @@ export interface ExtractInput {
   fileName: string;
   relPath: string;
   classification: string | null;
+  topics: string[];
   parsed: ParsedDocument;
 }
 
 /** One extracted assertion with a source locator. Persisted as a row in `claims`. */
+/** Non-entity claim subjects: kept as evidence (and used by analyzers) but never projected into the graph. */
+export type AuxSubject = "document" | "control" | "framework" | "tech_debt" | "evidence_item" | "finding_report" | "skill_package" | "alert_channel" | "assessment";
+export type SubjectType = EntityType | AuxSubject;
+
 export interface ClaimDraft {
   capability: CapabilityId;
-  subjectType: EntityType;
+  subjectType: SubjectType;
   subjectKey: string;          // normalized via normalizeKey()
   subjectName?: string;
   predicate: string;           // 'exists' | attribute name | 'rel:<type>'
   value?: unknown;
-  objectType?: EntityType;
+  objectType?: SubjectType;
+  objectName?: string;
   objectKey?: string;
   locator: Locator;
   segmentOrdinal?: number;     // index into parsed.segments for citation linking
