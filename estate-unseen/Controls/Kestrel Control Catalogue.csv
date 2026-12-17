@@ -1,0 +1,19 @@
+Control Family,Ref,Requirement,Applies To,Evidence Source
+Network and Edge,KCC-NET-01,Every public hostname is served through the CDN with the web application firewall blocking.,All public hostnames,Edge configuration export
+Network and Edge,KCC-NET-02,Dispatcher cache invalidation accepts requests from publish nodes only.,AEM 6.5 self-hosted,Dispatcher farm file
+Network and Edge,KCC-NET-03,Administrative consoles are not reachable through the dispatcher.,AEM 6.5 self-hosted,Dispatcher farm file
+Network and Edge,KCC-NET-04,TLS certificates are renewed at least 30 days before expiry.,All,Certificate register; TLS scan
+Identity and Access,KCC-IAM-01,Privileged logins have an accountable person and MFA.,All,Access review
+Identity and Access,KCC-IAM-02,Privileged entitlements are re-certified every 6 months.,All,Access review
+Identity and Access,KCC-IAM-03,Shared generic accounts are prohibited on author instances.,AEM,Access review
+Operations,KCC-OPS-01,Each service has an alert route to an on-call rotation.,Tier 1; Tier 2,Alert routing
+Operations,KCC-OPS-02,Alert routes are tested quarterly.,Tier 1,Alert routing
+Operations,KCC-OPS-03,Each hostname has a synthetic availability probe.,All public hostnames,Alert routing
+Software Delivery,KCC-DEV-01,Builds block on dependencies with Critical CVEs.,All,Build manifest; security findings
+Software Delivery,KCC-DEV-02,Security findings rated High are fixed within 30 days.,All,Security findings
+Software Delivery,KCC-DEV-03,Every service has a named engineering lead.,All,Service catalogue
+Resilience,KCC-RES-01,Each Tier 1 and Tier 2 service has a recovery time objective.,Tier 1; Tier 2,Resilience plan
+Resilience,KCC-RES-02,A DR exercise is performed every 12 months.,Tier 1; Tier 2,Resilience plan
+Resilience,KCC-RES-03,Shared dispatcher pools have a documented failover.,AEM 6.5 self-hosted,Resilience plan
+Governance,KCC-GOV-01,Every service has a product owner.,All,Service catalogue; accountability deck
+Governance,KCC-GOV-02,Ownership records agree across catalogue and accountability deck.,All,Service catalogue; accountability deck

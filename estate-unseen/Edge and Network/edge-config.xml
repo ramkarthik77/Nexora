@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EdgeConfiguration owner="Infrastructure Services" generated="2026-11-18">
+  <Site host="www.kestrelride.example.org" service="Ride Booking Web" wafAction="block" minTls="1.2" originShield="true"/>
+  <Site host="uk.kestrelride.example.org" service="Ride Booking Web" wafAction="block" minTls="1.2" originShield="true"/>
+  <Site host="es.kestrelride.example.org" service="Ride Booking Web" wafAction="block" minTls="1.2" originShield="true"/>
+  <Site host="fleet.kestrel-mobility.example.com" service="Fleet Partner Portal" wafAction="block" minTls="1.2" originShield="false"/>
+  <Site host="fleet-eu.kestrel-mobility.example.com" service="Fleet Partner Portal" wafAction="block" minTls="1.2" originShield="false"/>
+  <Site host="drive.kestrelride.example.org" service="Driver Onboarding" wafAction="block" minTls="1.2" originShield="false"/>
+  <Site host="drive-uk.kestrelride.example.org" service="Driver Onboarding" wafAction="block" minTls="1.2" originShield="false"/>
+  <Site host="conduce.kestrelride.example.org" service="Driver Onboarding" wafAction="block" minTls="1.2" originShield="false"/>
+  <Site host="blog.kestrel-mobility.example.com" service="City Mobility Blog" wafAction="detect" minTls="1.1" originShield="false"/>
+  <Site host="stories.kestrelride.example.org" service="City Mobility Blog" wafAction="detect" minTls="1.2" originShield="false"/>
+  <Site host="www.kestrel-mobility.example.com" service="Corporate Site" wafAction="block" minTls="1.2" originShield="true"/>
+  <Site host="investors.kestrel-mobility.example.com" service="Corporate Site" wafAction="block" minTls="1.2" originShield="true"/>
+  <Site host="help.kestrelride.example.org" service="Rider Help Centre" wafAction="block" minTls="1.2" originShield="true"/>
+  <Site host="help-uk.kestrelride.example.org" service="Rider Help Centre" wafAction="block" minTls="1.2" originShield="true"/>
+  <Site host="uat.kestrelride.example.org" service="Ride Booking Web" wafAction="off" minTls="1.2" originShield="true"/>
+  <Site host="uat-fleet.kestrel-mobility.example.com" service="Fleet Partner Portal" wafAction="off" minTls="1.2" originShield="false"/>
+</EdgeConfiguration>

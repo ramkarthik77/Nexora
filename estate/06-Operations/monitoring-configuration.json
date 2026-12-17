@@ -1,0 +1,810 @@
+{
+  "exportType": "monitoring.configuration",
+  "tool": "Synthetic and infrastructure monitoring",
+  "exportedAt": "2026-11-27T12:00:00Z",
+  "repository": "aurelian/monitoring-as-code",
+  "alertChannels": [
+    {
+      "id": "pager:web-commerce-oncall",
+      "type": "pager",
+      "team": "Commerce Web",
+      "status": "active"
+    },
+    {
+      "id": "pager:web-brands-oncall",
+      "type": "pager",
+      "team": "Brand Web",
+      "status": "active"
+    },
+    {
+      "id": "pager:web-support-oncall",
+      "type": "pager",
+      "team": "Support Web",
+      "status": "active"
+    },
+    {
+      "id": "pager:loyalty-oncall",
+      "type": "pager",
+      "team": "Loyalty",
+      "status": "active"
+    },
+    {
+      "id": "pager:platform-oncall",
+      "type": "pager",
+      "team": "Platform Engineering",
+      "status": "active"
+    },
+    {
+      "id": "chat:#web-corp-alerts",
+      "type": "chat",
+      "team": "Corporate Web",
+      "status": "active"
+    },
+    {
+      "id": "chat:#retail-web",
+      "type": "chat",
+      "team": "Retail Web",
+      "status": "active"
+    },
+    {
+      "id": "email:web-ops-legacy@aurelian.example.com",
+      "type": "email",
+      "team": "Web Ops (legacy)",
+      "status": "decommissioned 2025-09-30"
+    }
+  ],
+  "monitors": [
+    {
+      "id": "MON-101",
+      "name": "Availability - www.aureliahome.example.com",
+      "type": "synthetic-http",
+      "target": "https://www.aureliahome.example.com/",
+      "application": "global-commerce-portal",
+      "intervalSeconds": 60,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-102",
+      "name": "Availability - ca.aureliahome.example.com",
+      "type": "synthetic-http",
+      "target": "https://ca.aureliahome.example.com/",
+      "application": "global-commerce-portal",
+      "intervalSeconds": 60,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-103",
+      "name": "Availability - uk.aureliahome.example.com",
+      "type": "synthetic-http",
+      "target": "https://uk.aureliahome.example.com/",
+      "application": "global-commerce-portal",
+      "intervalSeconds": 60,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-104",
+      "name": "Availability - de.aureliahome.example.com",
+      "type": "synthetic-http",
+      "target": "https://de.aureliahome.example.com/",
+      "application": "global-commerce-portal",
+      "intervalSeconds": 60,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-105",
+      "name": "Availability - fr.aureliahome.example.com",
+      "type": "synthetic-http",
+      "target": "https://fr.aureliahome.example.com/",
+      "application": "global-commerce-portal",
+      "intervalSeconds": 60,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-106",
+      "name": "Availability - jp.aureliahome.example.com",
+      "type": "synthetic-http",
+      "target": "https://jp.aureliahome.example.com/",
+      "application": "global-commerce-portal",
+      "intervalSeconds": 60,
+      "locations": [
+        "nrt",
+        "syd"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-107",
+      "name": "Availability - au.aureliahome.example.com",
+      "type": "synthetic-http",
+      "target": "https://au.aureliahome.example.com/",
+      "application": "global-commerce-portal",
+      "intervalSeconds": 60,
+      "locations": [
+        "nrt",
+        "syd"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-108",
+      "name": "Availability - www.aurelia-outdoor.example.net",
+      "type": "synthetic-http",
+      "target": "https://www.aurelia-outdoor.example.net/",
+      "application": "global-commerce-portal",
+      "intervalSeconds": 60,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-109",
+      "name": "Availability - www.lumenwear.example.com",
+      "type": "synthetic-http",
+      "target": "https://www.lumenwear.example.com/",
+      "application": "brand-experience-hub",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-brands-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-110",
+      "name": "Availability - eu.lumenwear.example.com",
+      "type": "synthetic-http",
+      "target": "https://eu.lumenwear.example.com/",
+      "application": "brand-experience-hub",
+      "intervalSeconds": 300,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-brands-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-111",
+      "name": "Availability - www.solsticebeauty.example.net",
+      "type": "synthetic-http",
+      "target": "https://www.solsticebeauty.example.net/",
+      "application": "brand-experience-hub",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-brands-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-112",
+      "name": "Availability - eu.solsticebeauty.example.net",
+      "type": "synthetic-http",
+      "target": "https://eu.solsticebeauty.example.net/",
+      "application": "brand-experience-hub",
+      "intervalSeconds": 300,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-brands-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-113",
+      "name": "Availability - www.verdantkitchen.example.org",
+      "type": "synthetic-http",
+      "target": "https://www.verdantkitchen.example.org/",
+      "application": "brand-experience-hub",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-brands-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-114",
+      "name": "Availability - support.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://support.aurelian.example.com/",
+      "application": "customer-support-center",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-support-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-115",
+      "name": "Availability - help.aureliahome.example.com",
+      "type": "synthetic-http",
+      "target": "https://help.aureliahome.example.com/",
+      "application": "customer-support-center",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-support-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-116",
+      "name": "Availability - support.eu.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://support.eu.aurelian.example.com/",
+      "application": "customer-support-center",
+      "intervalSeconds": 300,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-support-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-117",
+      "name": "Availability - investors.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://investors.aurelian.example.com/",
+      "application": "investor-relations-site",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "chat:#web-corp-alerts"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-118",
+      "name": "Availability - ir.aurelian.example.net",
+      "type": "synthetic-http",
+      "target": "https://ir.aurelian.example.net/",
+      "application": "investor-relations-site",
+      "intervalSeconds": 300,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "chat:#web-corp-alerts"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-119",
+      "name": "Availability - careers.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://careers.aurelian.example.com/",
+      "application": "careers-portal",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "chat:#web-corp-alerts"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-120",
+      "name": "Availability - jobs.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://jobs.aurelian.example.com/",
+      "application": "careers-portal",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "chat:#web-corp-alerts"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-121",
+      "name": "Availability - careers.eu.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://careers.eu.aurelian.example.com/",
+      "application": "careers-portal",
+      "intervalSeconds": 300,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "chat:#web-corp-alerts"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-122",
+      "name": "Availability - karriere.aurelian.example.net",
+      "type": "synthetic-http",
+      "target": "https://karriere.aurelian.example.net/",
+      "application": "careers-portal",
+      "intervalSeconds": 300,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "chat:#web-corp-alerts"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-123",
+      "name": "Availability - partners.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://partners.aurelian.example.com/",
+      "application": "partner-extranet",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "email:web-ops-legacy@aurelian.example.com"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-124",
+      "name": "Availability - dealers.aurelian.example.net",
+      "type": "synthetic-http",
+      "target": "https://dealers.aurelian.example.net/",
+      "application": "partner-extranet",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "email:web-ops-legacy@aurelian.example.com"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-125",
+      "name": "Availability - partners.eu.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://partners.eu.aurelian.example.com/",
+      "application": "partner-extranet",
+      "intervalSeconds": 300,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "email:web-ops-legacy@aurelian.example.com"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-126",
+      "name": "Availability - catalog.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://catalog.aurelian.example.com/",
+      "application": "product-catalog-service",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-127",
+      "name": "Availability - api-catalog.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://api-catalog.aurelian.example.com/",
+      "application": "product-catalog-service",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-128",
+      "name": "Availability - news.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://news.aurelian.example.com/",
+      "application": "newsroom",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "chat:#web-corp-alerts"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-129",
+      "name": "Availability - press.aurelian.example.net",
+      "type": "synthetic-http",
+      "target": "https://press.aurelian.example.net/",
+      "application": "newsroom",
+      "intervalSeconds": 300,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "chat:#web-corp-alerts"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-130",
+      "name": "Availability - rewards.aureliahome.example.com",
+      "type": "synthetic-http",
+      "target": "https://rewards.aureliahome.example.com/",
+      "application": "loyalty-rewards-app",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:loyalty-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-131",
+      "name": "Availability - rewards.lumenwear.example.com",
+      "type": "synthetic-http",
+      "target": "https://rewards.lumenwear.example.com/",
+      "application": "loyalty-rewards-app",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:loyalty-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-132",
+      "name": "Availability - loyalty.aurelian.example.com",
+      "type": "synthetic-http",
+      "target": "https://loyalty.aurelian.example.com/",
+      "application": "loyalty-rewards-app",
+      "intervalSeconds": 300,
+      "locations": [
+        "iad",
+        "sfo"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:loyalty-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-133",
+      "name": "Availability - uk.rewards.aureliahome.example.com",
+      "type": "synthetic-http",
+      "target": "https://uk.rewards.aureliahome.example.com/",
+      "application": "loyalty-rewards-app",
+      "intervalSeconds": 300,
+      "locations": [
+        "fra",
+        "lon"
+      ],
+      "thresholds": {
+        "responseTimeMs": 3000,
+        "consecutiveFailures": 2
+      },
+      "alertChannels": [
+        "pager:loyalty-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-901",
+      "name": "Dispatcher health - disp-shared-01",
+      "type": "infrastructure",
+      "target": "disp-shared-01a.aurelian.example.net, disp-shared-01b.aurelian.example.net, disp-shared-01c.aurelian.example.net",
+      "application": "shared-platform",
+      "intervalSeconds": 60,
+      "locations": [
+        "internal"
+      ],
+      "thresholds": {
+        "healthyHostsMin": 2,
+        "http5xxRatePct": 5
+      },
+      "alertChannels": [
+        "pager:platform-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-902",
+      "name": "Dispatcher health - disp-partner-02",
+      "type": "infrastructure",
+      "target": "disp-partner-02a.aurelian.example.net, disp-partner-02b.aurelian.example.net",
+      "application": "partner-extranet",
+      "intervalSeconds": 300,
+      "locations": [
+        "internal"
+      ],
+      "thresholds": {
+        "healthyHostsMin": 1,
+        "http5xxRatePct": 10
+      },
+      "alertChannels": [
+        "email:web-ops-legacy@aurelian.example.com"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-903",
+      "name": "CDN origin health - GlobalEdge",
+      "type": "infrastructure",
+      "target": "aurelian-shared.globaledge-cdn.example.net",
+      "application": "shared-platform",
+      "intervalSeconds": 60,
+      "locations": [
+        "edge"
+      ],
+      "thresholds": {
+        "originErrorRatePct": 2
+      },
+      "alertChannels": [
+        "pager:platform-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-904",
+      "name": "AEM author health - GCP",
+      "type": "infrastructure",
+      "target": "author-gcp.aurelian.example.net",
+      "application": "global-commerce-portal",
+      "intervalSeconds": 300,
+      "locations": [
+        "internal"
+      ],
+      "thresholds": {
+        "heapUsedPct": 90
+      },
+      "alertChannels": [
+        "pager:web-commerce-oncall"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "MON-905",
+      "name": "Replication queue - shared publish",
+      "type": "infrastructure",
+      "target": "publish-gcp/beh/csc replication agents",
+      "application": "shared-platform",
+      "intervalSeconds": 300,
+      "locations": [
+        "internal"
+      ],
+      "thresholds": {
+        "queueDepthMax": 500
+      },
+      "alertChannels": [
+        "pager:platform-oncall"
+      ],
+      "enabled": false
+    }
+  ]
+}

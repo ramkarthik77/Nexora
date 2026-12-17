@@ -185,15 +185,15 @@ export class DocBuilder {
    * Add a table. `rows` cells are positionally aligned with `originalHeaders`.
    * Each non-blank row also becomes a "row" segment carrying its data.
    */
-  addTable(name: string, originalHeaders: string[], rows: { locator: Locator; cells: string[] }[], kind: ParsedSegment["kind"] = "row"): ParsedTable | null {
+  addTable(name: string, originalHeaders: string[], rows: { locator: Locator; cells: string[] }[], kind: ParsedSegment["kind"] = "row", appendToText = true): ParsedTable | null {
     const width = Math.max(originalHeaders.length, ...rows.map((r) => r.cells.length), 0);
     if (width === 0) return null;
-    const originals = Array.from({ length: width }, (_, i) => cleanInline(originalHeaders[i] ?? ""));
+    const originals = Array.from({ length: width }, (_, i) => cleanText(originalHeaders[i] ?? "").replace(/\n/g, " "));
     const headers = normalizeHeaders(originals);
     const table: ParsedTable = { name: cleanInline(name) || `Table ${this.tables.length + 1}`, headers, rows: [] };
     if (originals.some((o, i) => o !== headers[i])) table.originalHeaders = originals;
     // Header line contributes to text so the table is searchable.
-    this.appendText(headers.join(" | "));
+    if (appendToText) this.appendText(headers.join(" | "));
     let truncated = false;
     for (const r of rows) {
       if (isBlankRow(r.cells)) continue;
@@ -204,7 +204,7 @@ export class DocBuilder {
       const values: Record<string, string> = {};
       headers.forEach((h, i) => (values[h] = cleanCell(r.cells[i] ?? "")));
       table.rows.push({ locator: r.locator, values });
-      this.addSegment(kind, r.locator, rowText(values), values);
+      this.addSegment(kind, r.locator, rowText(values), values, appendToText);
     }
     if (truncated) this.warn(`Table "${table.name}" truncated at ${LIMITS.maxTableRows.toLocaleString("en-US")} rows.`);
     this.tables.push(table);

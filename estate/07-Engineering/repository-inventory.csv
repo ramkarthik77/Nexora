@@ -1,0 +1,17 @@
+Repository,Repo Type,Application,Owner,Default Branch,CI Pipeline,Primary Language,Visibility,Last Commit
+aurelian/gcp-aem-platform,fullstack,global-commerce-portal,Marcus Feld,develop,Cloud Manager (AMS) + Jenkins,Java,internal,2026-11-27
+aurelian/gcp-frontend,frontend,global-commerce-portal,Marcus Feld,main,GitHub Actions,TypeScript,internal,2026-11-29
+aurelian/dispatcher-shared,dispatcher,shared-platform,Platform Engineering,main,Jenkins,Apache config,internal,2026-10-02
+aurelian/dispatcher-partner,dispatcher,partner-extranet,Ana Sousa,master,Jenkins,Apache config,internal,2025-06-18
+aurelian/beh-aem-sites,fullstack,brand-experience-hub,Tomasz Nowicki,develop,Jenkins,Java,internal,2026-11-20
+aurelian/csc-aem,fullstack,customer-support-center,Kenji Watanabe,develop,Jenkins,Java,internal,2026-11-12
+aurelian/ir-cloud,fullstack,investor-relations-site,Lina Haddad,main,Cloud Manager,Java,internal,2026-11-03
+aurelian/careers-cloud,fullstack,careers-portal,Helena Brandt,main,Cloud Manager,Java,internal,2026-11-25
+aurelian/partner-extranet-aem,fullstack,partner-extranet,Ana Sousa,master,Jenkins,Java,private,2026-08-30
+aurelian/catalog-headless,fullstack,product-catalog-service,Rafael Moreno,main,Cloud Manager,Java,internal,2026-11-28
+aurelian/newsroom-eds,frontend,newsroom,Ibrahim Diallo,main,AEM Code Sync,JavaScript,public,2026-11-30
+aurelian/loyalty-cloud,fullstack,loyalty-rewards-app,Chris Oyelaran,main,Cloud Manager,Java,internal,2026-11-18
+aurelian/store-locator-eds,frontend,store-locator,Jonas Albrecht,main,AEM Code Sync,JavaScript,internal,2026-07-09
+aurelian/cdn-config,config,platform-shared,Platform Engineering,main,GitHub Actions,JSON,internal,2026-11-21
+aurelian/waf-policies,config,platform-shared,Security Engineering,main,GitHub Actions,XML,internal,2026-09-14
+aurelian/monitoring-as-code,config,platform-shared,SRE Team,main,GitHub Actions,JSON,internal,2026-11-26

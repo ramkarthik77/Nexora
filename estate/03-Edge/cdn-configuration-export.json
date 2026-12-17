@@ -1,0 +1,1506 @@
+{
+  "exportType": "cdn.property-configuration",
+  "exportedAt": "2026-11-28T06:00:00Z",
+  "exportedBy": "cdn-portal-admin",
+  "properties": [
+    {
+      "propertyId": "prp_700100",
+      "hostname": "www.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "www.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700113",
+      "hostname": "ca.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "www.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700126",
+      "hostname": "uk.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "uk.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700139",
+      "hostname": "de.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "de.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700152",
+      "hostname": "fr.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "de.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700165",
+      "hostname": "jp.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "nrt",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "jp.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700178",
+      "hostname": "au.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "nrt",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "jp.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700191",
+      "hostname": "www.aurelia-outdoor.example.net",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "www.aurelia-outdoor.example.net",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700204",
+      "hostname": "www.lumenwear.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "brand-experience-hub",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "www.lumenwear.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700217",
+      "hostname": "eu.lumenwear.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "brand-experience-hub",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": false,
+          "method": "none"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "eu.lumenwear.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700230",
+      "hostname": "www.solsticebeauty.example.net",
+      "provider": "GlobalEdge CDN",
+      "application": "brand-experience-hub",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "www.solsticebeauty.example.net",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700243",
+      "hostname": "eu.solsticebeauty.example.net",
+      "provider": "GlobalEdge CDN",
+      "application": "brand-experience-hub",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.0",
+        "certificate": "eu.solsticebeauty.example.net",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700256",
+      "hostname": "www.verdantkitchen.example.org",
+      "provider": "GlobalEdge CDN",
+      "application": "brand-experience-hub",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "www.verdantkitchen.example.org",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700269",
+      "hostname": "support.aurelian.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "customer-support-center",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "support.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700282",
+      "hostname": "help.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "customer-support-center",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "help.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700295",
+      "hostname": "support.eu.aurelian.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "customer-support-center",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-shared-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "support.eu.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700308",
+      "hostname": "investors.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "investor-relations-site",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301103.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "investors.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700321",
+      "hostname": "ir.aurelian.example.net",
+      "provider": "Adobe-managed CDN",
+      "application": "investor-relations-site",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301103.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "ir.aurelian.example.net",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700334",
+      "hostname": "careers.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "careers-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301104.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "careers.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700347",
+      "hostname": "jobs.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "careers-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301104.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "careers.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700360",
+      "hostname": "careers.eu.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "careers-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301104.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "careers.eu.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700373",
+      "hostname": "karriere.aurelian.example.net",
+      "provider": "Adobe-managed CDN",
+      "application": "careers-portal",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301104.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "karriere.aurelian.example.net",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700386",
+      "hostname": "partners.aurelian.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "partner-extranet",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-partner-02.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": false,
+          "method": "none"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "partners.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": ""
+      },
+      "lastModified": "2025-06-18"
+    },
+    {
+      "propertyId": "prp_700399",
+      "hostname": "dealers.aurelian.example.net",
+      "provider": "GlobalEdge CDN",
+      "application": "partner-extranet",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-partner-02.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": false,
+          "method": "none"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.0",
+        "certificate": "dealers.aurelian.example.net",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": ""
+      },
+      "lastModified": "2025-06-18"
+    },
+    {
+      "propertyId": "prp_700412",
+      "hostname": "partners.eu.aurelian.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "partner-extranet",
+      "environment": "prod",
+      "origin": {
+        "hostname": "disp-partner-02.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": false,
+          "method": "none"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "partners.eu.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": ""
+      },
+      "lastModified": "2025-06-18"
+    },
+    {
+      "propertyId": "prp_700425",
+      "hostname": "catalog.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "product-catalog-service",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301106.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "catalog.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700438",
+      "hostname": "api-catalog.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "product-catalog-service",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301106.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "api-catalog.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700451",
+      "hostname": "news.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "newsroom",
+      "environment": "prod",
+      "origin": {
+        "hostname": "main--newsroom--aurelian.aem-live.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "news.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700464",
+      "hostname": "press.aurelian.example.net",
+      "provider": "Adobe-managed CDN",
+      "application": "newsroom",
+      "environment": "prod",
+      "origin": {
+        "hostname": "main--newsroom--aurelian.aem-live.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "press.aurelian.example.net",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700477",
+      "hostname": "newsroom.eu.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "newsroom",
+      "environment": "prod",
+      "origin": {
+        "hostname": "main--newsroom--aurelian.aem-live.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "newsroom.eu.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700490",
+      "hostname": "rewards.aureliahome.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "loyalty-rewards-app",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301108.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "rewards.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=0s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700503",
+      "hostname": "rewards.lumenwear.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "loyalty-rewards-app",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301108.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "rewards.lumenwear.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=0s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700516",
+      "hostname": "loyalty.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "loyalty-rewards-app",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301108.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "loyalty.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=0s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700529",
+      "hostname": "uk.rewards.aureliahome.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "loyalty-rewards-app",
+      "environment": "prod",
+      "origin": {
+        "hostname": "publish-p48213-e301108.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "rewards.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=0s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": true,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700542",
+      "hostname": "stores.aureliahome.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "store-locator",
+      "environment": "prod",
+      "origin": {
+        "hostname": "main--store-locator--aurelian.aem-live.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "stores.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700555",
+      "hostname": "stores.lumenwear.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "store-locator",
+      "environment": "prod",
+      "origin": {
+        "hostname": "main--store-locator--aurelian.aem-live.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "stores.aureliahome.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700568",
+      "hostname": "find.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "store-locator",
+      "environment": "prod",
+      "origin": {
+        "hostname": "main--store-locator--aurelian.aem-live.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "find.aurelian.example.com",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700581",
+      "hostname": "tiendas.aurelian.example.net",
+      "provider": "Adobe-managed CDN",
+      "application": "store-locator",
+      "environment": "prod",
+      "origin": {
+        "hostname": "main--store-locator--aurelian.aem-live.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "tiendas.aurelian.example.net",
+        "hsts": true
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700594",
+      "hostname": "stage-www.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "stage",
+      "origin": {
+        "hostname": "disp-shared-stg-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "stage-www.aureliahome.example.com",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700607",
+      "hostname": "stage-uk.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "stage",
+      "origin": {
+        "hostname": "disp-shared-stg-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "fra",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "stage-www.aureliahome.example.com",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700620",
+      "hostname": "dev-www.aureliahome.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "global-commerce-portal",
+      "environment": "dev",
+      "origin": {
+        "hostname": "disp-shared-stg-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": false,
+          "method": "none"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "unassigned",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s",
+        "/content/*/account/* bypass"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700633",
+      "hostname": "stage.lumenwear.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "brand-experience-hub",
+      "environment": "stage",
+      "origin": {
+        "hostname": "disp-shared-stg-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "stage.lumenwear.example.com",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700646",
+      "hostname": "dev.lumenwear.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "brand-experience-hub",
+      "environment": "dev",
+      "origin": {
+        "hostname": "disp-shared-stg-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": false,
+          "method": "none"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "unassigned",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700659",
+      "hostname": "stage-support.aurelian.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "customer-support-center",
+      "environment": "stage",
+      "origin": {
+        "hostname": "disp-shared-stg-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "mTLS"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "stage-support.aurelian.example.com",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700672",
+      "hostname": "stage-partners.aurelian.example.com",
+      "provider": "GlobalEdge CDN",
+      "application": "partner-extranet",
+      "environment": "stage",
+      "origin": {
+        "hostname": "disp-partner-stg-01.aurelian.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": false,
+          "method": "none"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "stage-partners.aurelian.example.com",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": ""
+      },
+      "lastModified": "2025-06-18"
+    },
+    {
+      "propertyId": "prp_700685",
+      "hostname": "stage-careers.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "careers-portal",
+      "environment": "stage",
+      "origin": {
+        "hostname": "publish-p48213-e301104.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "*.aurelian.example.com",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700698",
+      "hostname": "stage-catalog.aurelian.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "product-catalog-service",
+      "environment": "stage",
+      "origin": {
+        "hostname": "publish-p48213-e301106.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "*.aurelian.example.com",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=300s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    },
+    {
+      "propertyId": "prp_700711",
+      "hostname": "stage-rewards.aureliahome.example.com",
+      "provider": "Adobe-managed CDN",
+      "application": "loyalty-rewards-app",
+      "environment": "stage",
+      "origin": {
+        "hostname": "publish-p48213-e301108.adobeaemcloud.example.net",
+        "protocol": "https",
+        "originShield": "iad",
+        "protection": {
+          "enabled": true,
+          "method": "edge-key"
+        }
+      },
+      "tls": {
+        "minVersion": "TLS1.2",
+        "certificate": "unassigned",
+        "hsts": false
+      },
+      "cacheRules": [
+        "/content/* ttl=0s",
+        "/etc.clientlibs/* ttl=31536000s",
+        "/content/dam/* ttl=86400s"
+      ],
+      "securityHeaders": {
+        "contentSecurityPolicy": false,
+        "xFrameOptions": "SAMEORIGIN"
+      },
+      "lastModified": "2026-11-21"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+Zone,Record Name,Type,Value,TTL,Last Modified
+aurelia-outdoor.example.net,@,SOA,ns1.dnsprovider.example.net. hostmaster.aurelia-outdoor.example.net. 2026112801 7200 3600 1209600 300,3600,2026-11-28
+aurelia-outdoor.example.net,@,NS,ns1.dnsprovider.example.net.,86400,2024-01-10
+aurelia-outdoor.example.net,@,NS,ns2.dnsprovider.example.net.,86400,2024-01-10
+aurelia-outdoor.example.net,@,TXT,"""v=spf1 include:_spf.mailhost.example.net -all""",3600,2025-05-12
+aurelia-outdoor.example.net,@,CAA,"0 issue ""meridiantrust.example.net""",3600,2025-05-12
+aurelia-outdoor.example.net,www,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2022-06-13
+aureliahome.example.com,@,SOA,ns1.dnsprovider.example.net. hostmaster.aureliahome.example.com. 2026112801 7200 3600 1209600 300,3600,2026-11-28
+aureliahome.example.com,@,NS,ns1.dnsprovider.example.net.,86400,2024-01-10
+aureliahome.example.com,@,NS,ns2.dnsprovider.example.net.,86400,2024-01-10
+aureliahome.example.com,@,TXT,"""v=spf1 include:_spf.mailhost.example.net -all""",3600,2025-05-12
+aureliahome.example.com,@,CAA,"0 issue ""meridiantrust.example.net""",3600,2025-05-12
+aureliahome.example.com,www,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2019-04-02
+aureliahome.example.com,ca,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2020-02-17
+aureliahome.example.com,uk,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2019-09-09
+aureliahome.example.com,de,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2020-05-04
+aureliahome.example.com,fr,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2020-05-04
+aureliahome.example.com,jp,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2021-03-22
+aureliahome.example.com,au,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2021-03-22
+aureliahome.example.com,help,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2019-04-02
+aureliahome.example.com,rewards,CNAME,cdn.adobeaemcloud.example.net.,300,2024-09-16
+aureliahome.example.com,uk.rewards,CNAME,cdn.adobeaemcloud.example.net.,300,2025-02-10
+aureliahome.example.com,stores,CNAME,cdn.adobeaemcloud.example.net.,300,2025-06-02
+aureliahome.example.com,stage-www,CNAME,aurelian-shared.globaledge-cdn.example.net.,3600,2019-04-02
+aureliahome.example.com,stage-uk,CNAME,aurelian-shared.globaledge-cdn.example.net.,3600,2019-09-09
+aureliahome.example.com,dev-www,CNAME,aurelian-shared.globaledge-cdn.example.net.,3600,2019-04-02
+aureliahome.example.com,stage-rewards,CNAME,cdn.adobeaemcloud.example.net.,3600,2024-09-16
+aurelian.example.com,@,SOA,ns1.dnsprovider.example.net. hostmaster.aurelian.example.com. 2026112801 7200 3600 1209600 300,3600,2026-11-28
+aurelian.example.com,@,NS,ns1.dnsprovider.example.net.,86400,2024-01-10
+aurelian.example.com,@,NS,ns2.dnsprovider.example.net.,86400,2024-01-10
+aurelian.example.com,@,TXT,"""v=spf1 include:_spf.mailhost.example.net -all""",3600,2025-05-12
+aurelian.example.com,@,CAA,"0 issue ""meridiantrust.example.net""",3600,2025-05-12
+aurelian.example.com,support,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2017-08-21
+aurelian.example.com,support.eu,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2018-03-12
+aurelian.example.com,investors,CNAME,cdn.adobeaemcloud.example.net.,300,2023-02-06
+aurelian.example.com,careers,CNAME,cdn.adobeaemcloud.example.net.,300,2023-05-15
+aurelian.example.com,jobs,CNAME,cdn.adobeaemcloud.example.net.,300,2023-05-15
+aurelian.example.com,careers.eu,CNAME,cdn.adobeaemcloud.example.net.,300,2023-06-01
+aurelian.example.com,partners,CNAME,aurelian-partner.globaledge-cdn.example.net.,300,2016-10-03
+aurelian.example.com,partners.eu,CNAME,aurelian-partner.globaledge-cdn.example.net.,300,2018-01-29
+aurelian.example.com,catalog,CNAME,cdn.adobeaemcloud.example.net.,300,2024-01-08
+aurelian.example.com,api-catalog,CNAME,cdn.adobeaemcloud.example.net.,300,2024-01-08
+aurelian.example.com,news,CNAME,cdn.adobeaemcloud.example.net.,300,2025-03-03
+aurelian.example.com,newsroom.eu,CNAME,cdn.adobeaemcloud.example.net.,300,2025-04-14
+aurelian.example.com,loyalty,CNAME,cdn.adobeaemcloud.example.net.,300,2024-09-16
+aurelian.example.com,find,CNAME,cdn.adobeaemcloud.example.net.,300,2025-06-02
+aurelian.example.com,stage-support,CNAME,aurelian-shared.globaledge-cdn.example.net.,3600,2017-08-21
+aurelian.example.com,stage-partners,CNAME,aurelian-partner.globaledge-cdn.example.net.,3600,2016-10-03
+aurelian.example.com,stage-careers,CNAME,cdn.adobeaemcloud.example.net.,3600,2023-05-15
+aurelian.example.com,stage-catalog,CNAME,cdn.adobeaemcloud.example.net.,3600,2024-01-08
+aurelian.example.net,@,SOA,ns1.dnsprovider.example.net. hostmaster.aurelian.example.net. 2026112801 7200 3600 1209600 300,3600,2026-11-28
+aurelian.example.net,@,NS,ns1.dnsprovider.example.net.,86400,2024-01-10
+aurelian.example.net,@,NS,ns2.dnsprovider.example.net.,86400,2024-01-10
+aurelian.example.net,@,TXT,"""v=spf1 include:_spf.mailhost.example.net -all""",3600,2025-05-12
+aurelian.example.net,@,CAA,"0 issue ""meridiantrust.example.net""",3600,2025-05-12
+aurelian.example.net,ir,CNAME,cdn.adobeaemcloud.example.net.,300,2023-02-06
+aurelian.example.net,karriere,CNAME,cdn.adobeaemcloud.example.net.,300,2023-06-01
+aurelian.example.net,dealers,CNAME,aurelian-partner.globaledge-cdn.example.net.,300,2016-10-03
+aurelian.example.net,press,CNAME,cdn.adobeaemcloud.example.net.,300,2025-03-03
+aurelian.example.net,tiendas,CNAME,cdn.adobeaemcloud.example.net.,300,2025-08-18
+lumenwear.example.com,@,SOA,ns1.dnsprovider.example.net. hostmaster.lumenwear.example.com. 2026112801 7200 3600 1209600 300,3600,2026-11-28
+lumenwear.example.com,@,NS,ns1.dnsprovider.example.net.,86400,2024-01-10
+lumenwear.example.com,@,NS,ns2.dnsprovider.example.net.,86400,2024-01-10
+lumenwear.example.com,@,TXT,"""v=spf1 include:_spf.mailhost.example.net -all""",3600,2025-05-12
+lumenwear.example.com,@,CAA,"0 issue ""meridiantrust.example.net""",3600,2025-05-12
+lumenwear.example.com,www,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2018-11-05
+lumenwear.example.com,eu,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2019-07-15
+lumenwear.example.com,rewards,CNAME,cdn.adobeaemcloud.example.net.,300,2024-09-16
+lumenwear.example.com,stores,CNAME,cdn.adobeaemcloud.example.net.,300,2025-06-02
+lumenwear.example.com,stage,CNAME,aurelian-shared.globaledge-cdn.example.net.,3600,2018-11-05
+lumenwear.example.com,dev,CNAME,aurelian-shared.globaledge-cdn.example.net.,3600,2018-11-05
+solsticebeauty.example.net,@,SOA,ns1.dnsprovider.example.net. hostmaster.solsticebeauty.example.net. 2026112801 7200 3600 1209600 300,3600,2026-11-28
+solsticebeauty.example.net,@,NS,ns1.dnsprovider.example.net.,86400,2024-01-10
+solsticebeauty.example.net,@,NS,ns2.dnsprovider.example.net.,86400,2024-01-10
+solsticebeauty.example.net,@,TXT,"""v=spf1 include:_spf.mailhost.example.net -all""",3600,2025-05-12
+solsticebeauty.example.net,@,CAA,"0 issue ""meridiantrust.example.net""",3600,2025-05-12
+solsticebeauty.example.net,www,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2020-10-01
+solsticebeauty.example.net,eu,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2021-01-18
+verdantkitchen.example.org,@,SOA,ns1.dnsprovider.example.net. hostmaster.verdantkitchen.example.org. 2026112801 7200 3600 1209600 300,3600,2026-11-28
+verdantkitchen.example.org,@,NS,ns1.dnsprovider.example.net.,86400,2024-01-10
+verdantkitchen.example.org,@,NS,ns2.dnsprovider.example.net.,86400,2024-01-10
+verdantkitchen.example.org,@,TXT,"""v=spf1 include:_spf.mailhost.example.net -all""",3600,2025-05-12
+verdantkitchen.example.org,@,CAA,"0 issue ""meridiantrust.example.net""",3600,2025-05-12
+verdantkitchen.example.org,www,CNAME,aurelian-shared.globaledge-cdn.example.net.,300,2022-09-26
+aureliahome.example.com,promo2019,CNAME,aurelia-promo-2019.campaignhost.example.net.,3600,2019-11-01
+aurelian.example.com,author-gcp,A,198.51.100.24,300,2021-04-07

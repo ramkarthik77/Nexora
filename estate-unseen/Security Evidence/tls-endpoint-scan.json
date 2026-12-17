@@ -1,0 +1,126 @@
+{
+  "scanner": "endpoint-tls-scan",
+  "scannedAt": "2026-11-20T03:00:00Z",
+  "results": [
+    {
+      "endpoint": "www.kestrelride.example.org:443",
+      "subject": "www.kestrelride.example.org",
+      "notAfter": "2027-03-02",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Saanvi Kapoor"
+    },
+    {
+      "endpoint": "uk.kestrelride.example.org:443",
+      "subject": "uk.kestrelride.example.org",
+      "notAfter": "2026-11-15",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Saanvi Kapoor"
+    },
+    {
+      "endpoint": "es.kestrelride.example.org:443",
+      "subject": "es.kestrelride.example.org",
+      "notAfter": "2026-12-20",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Saanvi Kapoor"
+    },
+    {
+      "endpoint": "fleet.kestrel-mobility.example.com:443",
+      "subject": "fleet.kestrel-mobility.example.com",
+      "notAfter": "2026-12-09",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Kwame Asante"
+    },
+    {
+      "endpoint": "fleet-eu.kestrel-mobility.example.com:443",
+      "subject": "fleet-eu.kestrel-mobility.example.com",
+      "notAfter": "2026-10-01",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Kwame Asante"
+    },
+    {
+      "endpoint": "drive.kestrelride.example.org:443",
+      "subject": "drive.kestrelride.example.org",
+      "notAfter": "2027-05-30",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Lucia Ferreira"
+    },
+    {
+      "endpoint": "drive-uk.kestrelride.example.org:443",
+      "subject": "drive-uk.kestrelride.example.org",
+      "notAfter": "2027-05-30",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Lucia Ferreira"
+    },
+    {
+      "endpoint": "blog.kestrel-mobility.example.com:443",
+      "subject": "blog.kestrel-mobility.example.com",
+      "notAfter": "2026-11-29",
+      "protocols": [
+        "TLSv1.1",
+        "TLSv1.2"
+      ],
+      "contact": "Mei Tanaka"
+    },
+    {
+      "endpoint": "www.kestrel-mobility.example.com:443",
+      "subject": "www.kestrel-mobility.example.com",
+      "notAfter": "2027-02-11",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Pavel Novak"
+    },
+    {
+      "endpoint": "investors.kestrel-mobility.example.com:443",
+      "subject": "investors.kestrel-mobility.example.com",
+      "notAfter": "2027-02-11",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Pavel Novak"
+    },
+    {
+      "endpoint": "help.kestrelride.example.org:443",
+      "subject": "help.kestrelride.example.org",
+      "notAfter": "2027-01-05",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Clara Weiss"
+    },
+    {
+      "endpoint": "help-uk.kestrelride.example.org:443",
+      "subject": "help-uk.kestrelride.example.org",
+      "notAfter": "2026-12-28",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "contact": "Clara Weiss"
+    }
+  ]
+}

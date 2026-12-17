@@ -1,0 +1,17 @@
+Hostname;Service;Market;Stage;Delivery Stack;Dispatcher Pool
+www.kestrelride.example.org;ride_booking_web;US;Live;AEM Cloud Service;
+uk.kestrelride.example.org;ride_booking_web;UK;Live;AEM Cloud Service;
+es.kestrelride.example.org;ride_booking_web;ES;Live;AEM Cloud Service;
+fleet.kestrel-mobility.example.com;fleet_partner_portal;Global;Live;Adobe Experience Manager 6.5 (self-hosted);dsp-pool-a
+fleet-eu.kestrel-mobility.example.com;fleet_partner_portal;EU;Live;Adobe Experience Manager 6.5 (self-hosted);dsp-pool-a
+drive.kestrelride.example.org;driver_onboarding;US;Live;Adobe Experience Manager 6.5 (self-hosted);dsp-pool-a
+drive-uk.kestrelride.example.org;driver_onboarding;UK;Live;Adobe Experience Manager 6.5 (self-hosted);dsp-pool-a
+conduce.kestrelride.example.org;driver_onboarding;ES;Live;Adobe Experience Manager 6.5 (self-hosted);dsp-pool-a
+blog.kestrel-mobility.example.com;city_mobility_blog;Global;Live;Adobe Experience Manager 6.5 (self-hosted);dsp-pool-a
+stories.kestrelride.example.org;city_mobility_blog;US;Live;Adobe Experience Manager 6.5 (self-hosted);dsp-pool-a
+www.kestrel-mobility.example.com;corporate_site;Global;Live;Edge Delivery (Helix);
+investors.kestrel-mobility.example.com;corporate_site;Global;Live;Edge Delivery (Helix);
+help.kestrelride.example.org;rider_help_centre;US;Live;AEM Cloud Service;
+help-uk.kestrelride.example.org;rider_help_centre;UK;Live;AEM Cloud Service;
+uat.kestrelride.example.org;ride_booking_web;US;UAT;AEM Cloud Service;
+uat-fleet.kestrel-mobility.example.com;fleet_partner_portal;Global;UAT;Adobe Experience Manager 6.5 (self-hosted);dsp-pool-a

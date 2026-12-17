@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GlobalEdge WAF policy export. Generated 2026-11-28T06:15:00Z by waf-policy-admin -->
+<WafPolicyExport vendor="GlobalEdge" exported="2026-11-28T06:15:00Z" account="aurelian-group">
+  <Policies>
+    <Policy id="WAF-001" name="www-aureliahome-example-com" site="www.aureliahome.example.com" application="Global Commerce Portal" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-002" name="ca-aureliahome-example-com" site="ca.aureliahome.example.com" application="Global Commerce Portal" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-003" name="uk-aureliahome-example-com" site="uk.aureliahome.example.com" application="Global Commerce Portal" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-004" name="de-aureliahome-example-com" site="de.aureliahome.example.com" application="Global Commerce Portal" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-005" name="fr-aureliahome-example-com" site="fr.aureliahome.example.com" application="Global Commerce Portal" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-006" name="jp-aureliahome-example-com" site="jp.aureliahome.example.com" application="Global Commerce Portal" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-007" name="au-aureliahome-example-com" site="au.aureliahome.example.com" application="Global Commerce Portal" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-008" name="www-aurelia-outdoor-example-net" site="www.aurelia-outdoor.example.net" application="Global Commerce Portal" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-009" name="www-lumenwear-example-com" site="www.lumenwear.example.com" application="Brand Experience Hub" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-010" name="eu-lumenwear-example-com" site="eu.lumenwear.example.com" application="Brand Experience Hub" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-011" name="www-solsticebeauty-example-net" site="www.solsticebeauty.example.net" application="Brand Experience Hub" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-012" name="eu-solsticebeauty-example-net" site="eu.solsticebeauty.example.net" application="Brand Experience Hub" mode="Monitoring only">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-013" name="www-verdantkitchen-example-org" site="www.verdantkitchen.example.org" application="Brand Experience Hub" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-014" name="support-aurelian-example-com" site="support.aurelian.example.com" application="Customer Support Center" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="60/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-015" name="help-aureliahome-example-com" site="help.aureliahome.example.com" application="Customer Support Center" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="60/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-016" name="support-eu-aurelian-example-com" site="support.eu.aurelian.example.com" application="Customer Support Center" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="60/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-017" name="investors-aurelian-example-com" site="investors.aurelian.example.com" application="Investor Relations Site" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-018" name="ir-aurelian-example-net" site="ir.aurelian.example.net" application="Investor Relations Site" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-019" name="careers-aurelian-example-com" site="careers.aurelian.example.com" application="Careers Portal" mode="Monitoring only">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2025-11-04</LastChanged>
+    </Policy>
+    <Policy id="WAF-020" name="jobs-aurelian-example-com" site="jobs.aurelian.example.com" application="Careers Portal" mode="Monitoring only">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2025-11-04</LastChanged>
+    </Policy>
+    <Policy id="WAF-021" name="careers-eu-aurelian-example-com" site="careers.eu.aurelian.example.com" application="Careers Portal" mode="Monitoring only">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2025-11-04</LastChanged>
+    </Policy>
+    <Policy id="WAF-022" name="karriere-aurelian-example-net" site="karriere.aurelian.example.net" application="Careers Portal" mode="Monitoring only">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2025-11-04</LastChanged>
+    </Policy>
+    <Policy id="WAF-023" name="partners-aurelian-example-com" site="partners.aurelian.example.com" application="Partner Extranet" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/libs/granite/core/content/login.html" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-024" name="dealers-aurelian-example-net" site="dealers.aurelian.example.net" application="Partner Extranet" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/libs/granite/core/content/login.html" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-025" name="partners-eu-aurelian-example-com" site="partners.eu.aurelian.example.com" application="Partner Extranet" mode="Enforced">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/libs/granite/core/content/login.html" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-026" name="catalog-aurelian-example-com" site="catalog.aurelian.example.com" application="Product Catalog Service" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-027" name="api-catalog-aurelian-example-com" site="api-catalog.aurelian.example.com" application="Product Catalog Service" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-028" name="news-aurelian-example-com" site="news.aurelian.example.com" application="Newsroom" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-029" name="press-aurelian-example-net" site="press.aurelian.example.net" application="Newsroom" mode="Disabled">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-030" name="newsroom-eu-aurelian-example-com" site="newsroom.eu.aurelian.example.com" application="Newsroom" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-031" name="rewards-aureliahome-example-com" site="rewards.aureliahome.example.com" application="Loyalty Rewards App" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-032" name="rewards-lumenwear-example-com" site="rewards.lumenwear.example.com" application="Loyalty Rewards App" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-033" name="loyalty-aurelian-example-com" site="loyalty.aurelian.example.com" application="Loyalty Rewards App" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-034" name="uk-rewards-aureliahome-example-com" site="uk.rewards.aureliahome.example.com" application="Loyalty Rewards App" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-035" name="stores-aureliahome-example-com" site="stores.aureliahome.example.com" application="Store Locator" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-036" name="stores-lumenwear-example-com" site="stores.lumenwear.example.com" application="Store Locator" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-037" name="find-aurelian-example-com" site="find.aurelian.example.com" application="Store Locator" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-038" name="tiendas-aurelian-example-net" site="tiendas.aurelian.example.net" application="Store Locator" mode="Enforced">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>2</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="block"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-039" name="stage-www-aureliahome-example-com" site="stage-www.aureliahome.example.com" application="Global Commerce Portal" mode="Monitoring only">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>1</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-040" name="stage-uk-aureliahome-example-com" site="stage-uk.aureliahome.example.com" application="Global Commerce Portal" mode="Monitoring only">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>1</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-041" name="dev-www-aureliahome-example-com" site="dev-www.aureliahome.example.com" application="Global Commerce Portal" mode="Disabled">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>1</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-042" name="stage-lumenwear-example-com" site="stage.lumenwear.example.com" application="Brand Experience Hub" mode="Monitoring only">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>1</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-043" name="dev-lumenwear-example-com" site="dev.lumenwear.example.com" application="Brand Experience Hub" mode="Disabled">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>1</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-044" name="stage-support-aurelian-example-com" site="stage-support.aurelian.example.com" application="Customer Support Center" mode="Monitoring only">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>1</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="60/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-045" name="stage-partners-aurelian-example-com" site="stage-partners.aurelian.example.com" application="Partner Extranet" mode="Disabled">
+      <Ruleset>OWASP CRS 3.3</Ruleset>
+      <ParanoiaLevel>1</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack, aem-admin-paths</RuleGroups>
+      <RateLimit path="/libs/granite/core/content/login.html" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-046" name="stage-careers-aurelian-example-com" site="stage-careers.aurelian.example.com" application="Careers Portal" mode="Monitoring only">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>1</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2025-11-04</LastChanged>
+    </Policy>
+    <Policy id="WAF-047" name="stage-catalog-aurelian-example-com" site="stage-catalog.aurelian.example.com" application="Product Catalog Service" mode="Monitoring only">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>1</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+    <Policy id="WAF-048" name="stage-rewards-aureliahome-example-com" site="stage-rewards.aureliahome.example.com" application="Loyalty Rewards App" mode="Monitoring only">
+      <Ruleset>Adobe Managed WAF Rules</Ruleset>
+      <ParanoiaLevel>1</ParanoiaLevel>
+      <RuleGroups>sqli, xss, rce, lfi, protocol-attack</RuleGroups>
+      <RateLimit path="/content/*/search.json" threshold="120/min" action="log"/>
+      <LastChanged by="waf-policy-admin">2026-09-14</LastChanged>
+    </Policy>
+  </Policies>
+</WafPolicyExport>

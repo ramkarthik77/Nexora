@@ -1,0 +1,7 @@
+Login,Entitlement,Platform,Accountable Person,MFA,Reviewed On
+kmg-aem-admin,administrators,Fleet Partner Portal author,Kwame Asante,Enforced,2026-05-02
+kmg-aem-admin-drv,administrators,Driver Onboarding author,,Not enforced,2024-12-01
+cs-admins,AEM Administrators,Ride Booking Web (Cloud Service),Saanvi Kapoor,Enforced,2026-09-30
+helix-admin,admin,Corporate Site (Edge Delivery),Pavel Novak,Enforced,2026-10-14
+root@dsp-pool-a,sudo,dsp-pool-a,Infrastructure Services,Enforced,2025-02-20
+generic-author,content-authors,City Mobility Blog author,,Not enforced,2025-01-10

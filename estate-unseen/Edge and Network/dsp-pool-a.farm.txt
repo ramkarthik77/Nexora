@@ -1,0 +1,21 @@
+# Kestrel Mobility - dispatcher pool dsp-pool-a
+# Services: Fleet Partner Portal, Driver Onboarding, City Mobility Blog
+
+/kestrel_pool_a {
+  /virtualhosts {
+    "fleet.kestrel-mobility.example.com"
+    "fleet-eu.kestrel-mobility.example.com"
+    "drive.kestrelride.example.org"
+    "drive-uk.kestrelride.example.org"
+    "conduce.kestrelride.example.org"
+    "blog.kestrel-mobility.example.com"
+    "stories.kestrelride.example.org"
+  }
+  /renders { /r1 { /hostname "172.16.40.11" /port "4503" } /r2 { /hostname "172.16.40.12" /port "4503" } }
+  /filter {
+    /0001 { /type "deny" /url "*" }
+    /0002 { /type "allow" /url "/content/*" }
+    /0003 { /type "deny" /url "/system/*" }
+  }
+  /cache { /docroot "/var/www/pool-a" /allowedClients { /0 { /glob "*" /type "allow" } } }
+}

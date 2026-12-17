@@ -1,0 +1,79 @@
+# ===================================================================
+#  Dispatcher farm : shared_publish_farm
+#  Dispatcher      : disp-shared-01 (disp-shared-01a.aurelian.example.net, disp-shared-01b.aurelian.example.net, disp-shared-01c.aurelian.example.net)
+#  Applications    : Global Commerce Portal (BAID-10234), Brand Experience Hub (BAID-10311), Customer Support Center (BAID-10422)
+#  Repository      : aurelian/dispatcher-shared  (conf.dispatcher.d/enabled_farms/001_shared_publish_farm.any)
+#  Managed by      : Platform Engineering
+#  Last change     : 2026-10-02 CHG-21877 add verdantkitchen vhost
+# ===================================================================
+
+/shared_publish_farm {
+  /clientheaders {
+    "Host" "User-Agent" "Accept" "Accept-Language" "Cookie" "Authorization" "X-Forwarded-For" "X-Forwarded-Proto"
+  }
+
+  /virtualhosts {
+    "www.aureliahome.example.com"
+    "ca.aureliahome.example.com"
+    "uk.aureliahome.example.com"
+    "de.aureliahome.example.com"
+    "fr.aureliahome.example.com"
+    "jp.aureliahome.example.com"
+    "au.aureliahome.example.com"
+    "www.aurelia-outdoor.example.net"
+    "www.lumenwear.example.com"
+    "eu.lumenwear.example.com"
+    "www.solsticebeauty.example.net"
+    "eu.solsticebeauty.example.net"
+    "www.verdantkitchen.example.org"
+    "support.aurelian.example.com"
+    "help.aureliahome.example.com"
+    "support.eu.aurelian.example.com"
+  }
+
+  /sessionmanagement { /directory "/mnt/var/www/.sessions" /header "Cookie:login-token" }
+
+  /renders {
+    /rend01 { /hostname "10.20.11.21" /port "4503" /timeout "10000" }
+    /rend02 { /hostname "10.20.11.22" /port "4503" /timeout "10000" }
+    /rend03 { /hostname "10.20.11.23" /port "4503" /timeout "10000" }
+    /rend04 { /hostname "10.20.11.24" /port "4503" /timeout "10000" }
+  }
+
+  /filter {
+    /0001 { /type "deny"  /url "*" }
+    /0010 { /type "allow" /method "GET" /url "/content/*" }
+    /0011 { /type "allow" /method "GET" /url "/etc.clientlibs/*" }
+    /0012 { /type "allow" /method "GET" /url "/libs/granite/csrf/token.json" }
+    /0013 { /type "allow" /method "POST" /url "/content/*/forms/*.submit.json" }
+    /0020 { /type "allow" /url "/content/dam/*" /extension '(jpg|jpeg|png|gif|svg|webp|pdf|mp4)' }
+    /0100 { /type "deny"  /selectors '(feed|rss|pages|languages|blueprint|infinity|tidy|sysview|docview|query|[0-9-]+)' /extension '(json|xml|html)' }
+    /0101 { /type "deny"  /url "/bin/querybuilder*" }
+    /0102 { /type "deny"  /url "/system/*" }
+    /0103 { /type "deny"  /url "/crx/*" }
+    /0104 { /type "deny"  /url "/apps/*" }
+  }
+
+  /cache {
+    /docroot "/mnt/var/www/html"
+    /statfileslevel "3"
+    /serveStaleOnError "1"
+    /rules {
+      /0000 { /glob "*" /type "allow" }
+      /0001 { /glob "/content/*/account/*" /type "deny" }
+    }
+    /invalidate { /0000 { /glob "*" /type "deny" } /0001 { /glob "*.html" /type "allow" } /0002 { /glob "/etc.clientlibs/*" /type "allow" } }
+    /allowedClients {
+      /0000 { /glob "*" /type "deny" }
+      /0001 { /glob "10.20.11.*" /type "allow" }
+    }
+    /headers { "Cache-Control" "Content-Disposition" "Content-Type" "Expires" "Last-Modified" "X-Content-Type-Options" }
+  }
+
+  /statistics { /categories { /html { /glob "*.html" } /others { /glob "*" } } }
+  /stickyConnectionsFor "/content/aurelia-home/account"
+  /health_check { /url "/content/aurelian/health.html" }
+  /retryDelay "1"
+  /numberOfRetries "5"
+  /failover "1"
+}

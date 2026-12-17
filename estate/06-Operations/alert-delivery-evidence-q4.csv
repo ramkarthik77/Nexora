@@ -1,0 +1,23 @@
+Alert ID,Monitor ID,Monitor,Severity,Fired At (UTC),Delivered To,Delivery Status,Acknowledged At,Resolved At
+ALR-54001,MON-901,Dispatcher health - disp-shared-01,Critical,2026-10-03T02:14:00Z,pager:platform-oncall,Delivered,2026-10-03T02:19:00Z,2026-10-03T03:02:00Z
+ALR-54018,MON-101,Availability - www.aureliahome.example.com,Critical,2026-10-03T02:15:00Z,pager:web-commerce-oncall,Delivered,2026-10-03T02:21:00Z,2026-10-03T03:01:00Z
+ALR-54035,MON-103,Availability - uk.aureliahome.example.com,High,2026-10-03T02:15:00Z,pager:web-commerce-oncall,Delivered,2026-10-03T02:22:00Z,2026-10-03T03:01:00Z
+ALR-54052,MON-109,Availability - www.lumenwear.example.com,High,2026-10-03T02:16:00Z,pager:web-brands-oncall,Delivered,2026-10-03T02:40:00Z,2026-10-03T03:03:00Z
+ALR-54069,MON-114,Availability - support.aurelian.example.com,High,2026-10-03T02:16:00Z,pager:web-support-oncall,Delivered,,2026-10-03T03:04:00Z
+ALR-54086,MON-903,CDN origin health - GlobalEdge,High,2026-10-17T14:02:00Z,pager:platform-oncall,Delivered,2026-10-17T14:05:00Z,2026-10-17T14:31:00Z
+ALR-54103,MON-106,Availability - jp.aureliahome.example.com,Medium,2026-10-22T19:44:00Z,pager:web-commerce-oncall,Delivered,2026-10-22T19:52:00Z,2026-10-22T20:10:00Z
+ALR-54120,MON-902,Dispatcher health - disp-partner-02,Critical,2026-10-25T08:30:00Z,email:web-ops-legacy@aurelian.example.com,Bounced - mailbox decommissioned,,
+ALR-54137,MON-123,Availability - partners.aurelian.example.com,Critical,2026-10-25T08:31:00Z,email:web-ops-legacy@aurelian.example.com,Bounced - mailbox decommissioned,,2026-10-25T11:58:00Z
+ALR-54154,MON-124,Availability - dealers.aurelian.example.net,High,2026-10-25T08:31:00Z,email:web-ops-legacy@aurelian.example.com,Bounced - mailbox decommissioned,,2026-10-25T11:58:00Z
+ALR-54171,MON-119,Availability - careers.aurelian.example.com,Medium,2026-11-02T10:05:00Z,chat:#web-corp-alerts,Delivered,2026-11-02T10:47:00Z,2026-11-02T11:00:00Z
+ALR-54188,MON-117,Availability - investors.aurelian.example.com,Medium,2026-11-05T21:00:00Z,chat:#web-corp-alerts,Delivered,2026-11-06T07:12:00Z,2026-11-06T07:30:00Z
+ALR-54205,MON-130,Availability - rewards.aureliahome.example.com,High,2026-11-09T16:20:00Z,pager:loyalty-oncall,Delivered,2026-11-09T16:24:00Z,2026-11-09T16:55:00Z
+ALR-54222,MON-126,Availability - catalog.aurelian.example.com,High,2026-11-11T03:10:00Z,pager:web-commerce-oncall,Delivered,2026-11-11T03:13:00Z,2026-11-11T03:40:00Z
+ALR-54239,MON-127,Availability - api-catalog.aurelian.example.com,High,2026-11-11T03:11:00Z,pager:web-commerce-oncall,Delivered,2026-11-11T03:13:00Z,2026-11-11T03:40:00Z
+ALR-54256,MON-128,Availability - news.aurelian.example.com,Low,2026-11-14T09:00:00Z,chat:#web-corp-alerts,Delivered,,2026-11-14T09:20:00Z
+ALR-54273,MON-104,Availability - de.aureliahome.example.com,High,2026-11-18T06:41:00Z,pager:web-commerce-oncall,Delivered,2026-11-18T06:44:00Z,2026-11-18T07:02:00Z
+ALR-54290,MON-112,Availability - eu.solsticebeauty.example.net,Medium,2026-11-19T12:12:00Z,pager:web-brands-oncall,Delivered,2026-11-19T12:58:00Z,2026-11-19T13:20:00Z
+ALR-54307,MON-904,AEM author health - GCP,High,2026-11-21T22:30:00Z,pager:web-commerce-oncall,Delivered,2026-11-21T22:36:00Z,2026-11-22T00:05:00Z
+ALR-54324,MON-132,Availability - loyalty.aurelian.example.com,High,2026-11-24T18:03:00Z,pager:loyalty-oncall,Delivered,2026-11-24T18:09:00Z,2026-11-24T18:30:00Z
+ALR-54341,MON-115,Availability - help.aureliahome.example.com,Medium,2026-11-26T05:55:00Z,pager:web-support-oncall,Delivered,2026-11-26T06:31:00Z,2026-11-26T06:50:00Z
+ALR-54358,MON-122,Availability - karriere.aurelian.example.net,Medium,2026-11-27T13:00:00Z,chat:#web-corp-alerts,Delivered,,

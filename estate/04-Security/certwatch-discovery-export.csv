@@ -1,0 +1,37 @@
+Discovery ID,Subject,Valid To,Issuing CA,Endpoint,Contact,Key,Last Seen
+cw-88120,"CN=*.aurelian.example.com, O=Aurelian Group, C=US",06/18/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,*.aurelian.example.com:443,Platform Engineering,RSA-2048,2026-11-26
+cw-88123,"CN=*.aurelian.example.net, O=Aurelian Group, C=US",01/18/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,*.aurelian.example.net:443,Platform Engineering,RSA-2048,2026-11-26
+cw-88126,"CN=api-catalog.aurelian.example.com, O=Aurelian Group, C=US",01/11/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,api-catalog.aurelian.example.com:443,Integration Platform Team,RSA-2048,2026-11-26
+cw-88129,"CN=api-gateway.aurelian.example.com, O=Aurelian Group, C=US",06/24/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,api-gateway.aurelian.example.com:443,Integration Platform Team,RSA-2048,2026-11-26
+cw-88132,"CN=careers.aurelian.example.com, O=Aurelian Group, C=US",01/03/2027 23:59 UTC,Adobe-managed (DigiCert-chain) DV,careers.aurelian.example.com:443,Helena Brandt,ECDSA-P-256,2026-11-26
+cw-88135,"CN=careers.eu.aurelian.example.com, O=Aurelian Group, C=US",04/20/2027 23:59 UTC,Adobe-managed (DigiCert-chain) DV,careers.eu.aurelian.example.com:443,Helena Brandt,ECDSA-P-256,2026-11-26
+cw-88138,"CN=catalog.aurelian.example.com, O=Aurelian Group, C=US",09/28/2027 23:59 UTC,Adobe-managed (DigiCert-chain) DV,catalog.aurelian.example.com:443,Rafael Moreno,ECDSA-P-256,2026-11-26
+cw-88141,"CN=de.aureliahome.example.com, O=Aurelian Group, C=US",12/13/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,de.aureliahome.example.com:443,Marcus Feld,RSA-2048,2026-11-26
+cw-88144,"CN=dealers.aurelian.example.net, O=Aurelian Group, C=US",10/15/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,dealers.aurelian.example.net:443,Ana Sousa,RSA-2048,2026-11-26
+cw-88147,"CN=eu.lumenwear.example.com, O=Aurelian Group, C=US",12/24/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,eu.lumenwear.example.com:443,Tomasz Nowicki,RSA-2048,2026-11-26
+cw-88150,"CN=eu.solsticebeauty.example.net, O=Aurelian Group, C=US",11/17/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,eu.solsticebeauty.example.net:443,Tomasz Nowicki,RSA-2048,2026-11-26
+cw-88153,"CN=find.aurelian.example.com, O=Aurelian Group, C=US",02/05/2027 23:59 UTC,Adobe-managed (DigiCert-chain) DV,find.aurelian.example.com:443,Jonas Albrecht,ECDSA-P-256,2026-11-26
+cw-88156,"CN=help.aureliahome.example.com, O=Aurelian Group, C=US",03/31/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,help.aureliahome.example.com:443,Kenji Watanabe,RSA-2048,2026-11-26
+cw-88159,"CN=investors.aurelian.example.com, O=Aurelian Group, C=US",02/17/2027 23:59 UTC,Adobe-managed (DigiCert-chain) DV,investors.aurelian.example.com:443,Lina Haddad,ECDSA-P-256,2026-11-26
+cw-88162,"CN=ir.aurelian.example.net, O=Aurelian Group, C=US",11/20/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,ir.aurelian.example.net:443,Lina Haddad,RSA-2048,2026-11-26
+cw-88165,"CN=jp.aureliahome.example.com, O=Aurelian Group, C=US",06/29/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,jp.aureliahome.example.com:443,Marcus Feld,RSA-2048,2026-11-26
+cw-88168,"CN=karriere.aurelian.example.net, O=Aurelian Group, C=US",08/01/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,karriere.aurelian.example.net:443,Helena Brandt,RSA-2048,2026-11-26
+cw-88171,"CN=loyalty.aurelian.example.com, O=Aurelian Group, C=US",12/10/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,loyalty.aurelian.example.com:443,Chris Oyelaran,RSA-2048,2026-11-26
+cw-88174,"CN=news.aurelian.example.com, O=Aurelian Group, C=US",02/27/2027 23:59 UTC,Adobe-managed (DigiCert-chain) DV,news.aurelian.example.com:443,Ibrahim Diallo,ECDSA-P-256,2026-11-26
+cw-88177,"CN=newsroom.eu.aurelian.example.com, O=Aurelian Group, C=US",12/28/2026 23:59 UTC,Adobe-managed (DigiCert-chain) DV,newsroom.eu.aurelian.example.com:443,Ibrahim Diallo,ECDSA-P-256,2026-11-26
+cw-88180,"CN=partners.aurelian.example.com, O=Aurelian Group, C=US",11/24/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,partners.aurelian.example.com:443,Ana Sousa,RSA-2048,2026-11-26
+cw-88183,"CN=partners.eu.aurelian.example.com, O=Aurelian Group, C=US",12/20/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,partners.eu.aurelian.example.com:443,Ana Sousa,RSA-2048,2026-11-26
+cw-88186,"CN=press.aurelian.example.net, O=Aurelian Group, C=US",11/28/2026 23:59 UTC,Meridian Trust DV Certificate Authority G3,press.aurelian.example.net:443,Ibrahim Diallo,RSA-2048,2026-11-26
+cw-88189,"CN=rewards.aureliahome.example.com, O=Aurelian Group, C=US",05/25/2027 23:59 UTC,Adobe-managed (DigiCert-chain) DV,rewards.aureliahome.example.com:443,Chris Oyelaran,ECDSA-P-256,2026-11-26
+cw-88192,"CN=rewards.lumenwear.example.com, O=Aurelian Group, C=US",01/25/2027 23:59 UTC,Adobe-managed (DigiCert-chain) DV,rewards.lumenwear.example.com:443,Chris Oyelaran,ECDSA-P-256,2026-11-26
+cw-88195,"CN=sso-bridge.aurelian.example.com, O=Aurelian Group, C=US",02/10/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,sso-bridge.aurelian.example.com:443,Identity Engineering,RSA-2048,2026-11-26
+cw-88198,"CN=stores.aureliahome.example.com, O=Aurelian Group, C=US",07/19/2027 23:59 UTC,Adobe-managed (DigiCert-chain) DV,stores.aureliahome.example.com:443,Jonas Albrecht,ECDSA-P-256,2026-11-26
+cw-88201,"CN=support.aurelian.example.com, O=Aurelian Group, C=US",01/22/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,support.aurelian.example.com:443,Web Operations Team,RSA-2048,2026-11-26
+cw-88204,"CN=support.eu.aurelian.example.com, O=Aurelian Group, C=US",12/06/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,support.eu.aurelian.example.com:443,Kenji Watanabe,RSA-2048,2026-11-26
+cw-88207,"CN=tiendas.aurelian.example.net, O=Aurelian Group, C=US",03/23/2027 23:59 UTC,Meridian Trust DV Certificate Authority G3,tiendas.aurelian.example.net:443,Jonas Albrecht,RSA-2048,2026-11-26
+cw-88210,"CN=uk.aureliahome.example.com, O=Aurelian Group, C=US",05/01/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,uk.aureliahome.example.com:443,Marcus Feld,RSA-2048,2026-11-26
+cw-88213,"CN=www.aurelia-outdoor.example.net, O=Aurelian Group, C=US",01/07/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,www.aurelia-outdoor.example.net:443,Marcus Feld,RSA-2048,2026-11-26
+cw-88216,"CN=www.aureliahome.example.com, O=Aurelian Group, C=US",12/19/2026 23:59 UTC,Meridian Trust OV Certificate Authority G2,www.aureliahome.example.com:443,Marcus Feld,RSA-2048,2026-11-26
+cw-88219,"CN=www.lumenwear.example.com, O=Aurelian Group, C=US",03/07/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,www.lumenwear.example.com:443,Tomasz Nowicki,RSA-2048,2026-11-26
+cw-88222,"CN=www.solsticebeauty.example.net, O=Aurelian Group, C=US",06/01/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,www.solsticebeauty.example.net:443,Tomasz Nowicki,RSA-2048,2026-11-26
+cw-88225,"CN=www.verdantkitchen.example.org, O=Aurelian Group, C=US",08/23/2027 23:59 UTC,Meridian Trust OV Certificate Authority G2,www.verdantkitchen.example.org:443,Tomasz Nowicki,RSA-2048,2026-11-26

@@ -1,0 +1,330 @@
+{
+  "exportType": "cloudmanager.programs",
+  "tenant": "aurelian-group",
+  "exportedAt": "2026-11-28T07:30:00Z",
+  "exportedBy": "svc-cm-reporting",
+  "programs": [
+    {
+      "id": "48213",
+      "name": "AUR-Corporate-Sites",
+      "type": "aem_cloud_service",
+      "solutions": [
+        "sites"
+      ],
+      "status": "ready",
+      "environments": [
+        {
+          "id": "3130000",
+          "name": "investor-relations-site-dev",
+          "application": "Investor Relations Site",
+          "type": "dev",
+          "status": "ready",
+          "region": "va6",
+          "aemRelease": "2026.11.18402",
+          "authorUrl": "https://author-p48213-e3130000.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p48213-e3130000.adobeaemcloud.example.net",
+          "previewUrl": "",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "",
+          "customDomains": []
+        },
+        {
+          "id": "3130101",
+          "name": "investor-relations-site-stage",
+          "application": "Investor Relations Site",
+          "type": "stage",
+          "status": "ready",
+          "region": "va6",
+          "aemRelease": "2026.11.18402",
+          "authorUrl": "https://author-p48213-e3130101.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p48213-e3130101.adobeaemcloud.example.net",
+          "previewUrl": "https://preview-p48213-e3130101.adobeaemcloud.example.net",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "corp-egress-ips",
+          "customDomains": []
+        },
+        {
+          "id": "3130202",
+          "name": "investor-relations-site-prod",
+          "application": "Investor Relations Site",
+          "type": "prod",
+          "status": "ready",
+          "region": "va7",
+          "aemRelease": "2026.10.18110",
+          "authorUrl": "https://author-p48213-e3130202.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p48213-e3130202.adobeaemcloud.example.net",
+          "previewUrl": "https://preview-p48213-e3130202.adobeaemcloud.example.net",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "corp-egress-ips",
+          "customDomains": [
+            "investors.aurelian.example.com",
+            "ir.aurelian.example.net"
+          ]
+        },
+        {
+          "id": "3131007",
+          "name": "careers-portal-dev",
+          "application": "Careers Portal",
+          "type": "dev",
+          "status": "ready",
+          "region": "va6",
+          "aemRelease": "2026.11.18402",
+          "authorUrl": "https://author-p48213-e3131007.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p48213-e3131007.adobeaemcloud.example.net",
+          "previewUrl": "",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "",
+          "customDomains": [
+            "stage-careers.aurelian.example.com"
+          ]
+        },
+        {
+          "id": "3131108",
+          "name": "careers-portal-stage",
+          "application": "Careers Portal",
+          "type": "stage",
+          "status": "ready",
+          "region": "va6",
+          "aemRelease": "2026.11.18402",
+          "authorUrl": "https://author-p48213-e3131108.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p48213-e3131108.adobeaemcloud.example.net",
+          "previewUrl": "https://preview-p48213-e3131108.adobeaemcloud.example.net",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "corp-egress-ips",
+          "customDomains": [
+            "stage-careers.aurelian.example.com"
+          ]
+        },
+        {
+          "id": "3131209",
+          "name": "careers-portal-prod",
+          "application": "Careers Portal",
+          "type": "prod",
+          "status": "ready",
+          "region": "va7",
+          "aemRelease": "2026.10.18110",
+          "authorUrl": "https://author-p48213-e3131209.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p48213-e3131209.adobeaemcloud.example.net",
+          "previewUrl": "https://preview-p48213-e3131209.adobeaemcloud.example.net",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "corp-egress-ips",
+          "customDomains": [
+            "careers.aurelian.example.com",
+            "jobs.aurelian.example.com",
+            "careers.eu.aurelian.example.com",
+            "karriere.aurelian.example.net"
+          ]
+        }
+      ],
+      "pipelines": [
+        {
+          "name": "investor-relations-site-prod-fullstack",
+          "type": "full-stack",
+          "target": "prod",
+          "trigger": "manual",
+          "lastExecution": {
+            "status": "FINISHED",
+            "finishedAt": "2026-11-24T21:14:00Z"
+          },
+          "codeQualityGate": "enforced"
+        },
+        {
+          "name": "investor-relations-site-stage-fullstack",
+          "type": "full-stack",
+          "target": "stage",
+          "trigger": "on-commit",
+          "lastExecution": {
+            "status": "FINISHED",
+            "finishedAt": "2026-11-29T10:02:00Z"
+          },
+          "codeQualityGate": "enforced"
+        },
+        {
+          "name": "careers-portal-prod-fullstack",
+          "type": "full-stack",
+          "target": "prod",
+          "trigger": "manual",
+          "lastExecution": {
+            "status": "FINISHED",
+            "finishedAt": "2026-11-24T21:14:00Z"
+          },
+          "codeQualityGate": "enforced"
+        },
+        {
+          "name": "careers-portal-stage-fullstack",
+          "type": "full-stack",
+          "target": "stage",
+          "trigger": "on-commit",
+          "lastExecution": {
+            "status": "FINISHED",
+            "finishedAt": "2026-11-29T10:02:00Z"
+          },
+          "codeQualityGate": "enforced"
+        }
+      ]
+    },
+    {
+      "id": "51877",
+      "name": "AUR-Commerce-Headless",
+      "type": "aem_cloud_service",
+      "solutions": [
+        "sites"
+      ],
+      "status": "ready",
+      "environments": [
+        {
+          "id": "3770000",
+          "name": "product-catalog-service-dev",
+          "application": "Product Catalog Service",
+          "type": "dev",
+          "status": "ready",
+          "region": "va6",
+          "aemRelease": "2026.11.18402",
+          "authorUrl": "https://author-p51877-e3770000.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p51877-e3770000.adobeaemcloud.example.net",
+          "previewUrl": "",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "",
+          "customDomains": [
+            "stage-catalog.aurelian.example.com"
+          ]
+        },
+        {
+          "id": "3770101",
+          "name": "product-catalog-service-stage",
+          "application": "Product Catalog Service",
+          "type": "stage",
+          "status": "ready",
+          "region": "va6",
+          "aemRelease": "2026.11.18402",
+          "authorUrl": "https://author-p51877-e3770101.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p51877-e3770101.adobeaemcloud.example.net",
+          "previewUrl": "https://preview-p51877-e3770101.adobeaemcloud.example.net",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "corp-egress-ips",
+          "customDomains": [
+            "stage-catalog.aurelian.example.com"
+          ]
+        },
+        {
+          "id": "3770202",
+          "name": "product-catalog-service-prod",
+          "application": "Product Catalog Service",
+          "type": "prod",
+          "status": "ready",
+          "region": "va7",
+          "aemRelease": "2026.10.18110",
+          "authorUrl": "https://author-p51877-e3770202.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p51877-e3770202.adobeaemcloud.example.net",
+          "previewUrl": "https://preview-p51877-e3770202.adobeaemcloud.example.net",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "corp-egress-ips",
+          "customDomains": [
+            "catalog.aurelian.example.com",
+            "api-catalog.aurelian.example.com"
+          ]
+        },
+        {
+          "id": "3771007",
+          "name": "loyalty-rewards-app-dev",
+          "application": "Loyalty Rewards App",
+          "type": "dev",
+          "status": "ready",
+          "region": "va6",
+          "aemRelease": "2026.11.18402",
+          "authorUrl": "https://author-p51877-e3771007.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p51877-e3771007.adobeaemcloud.example.net",
+          "previewUrl": "",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "",
+          "customDomains": [
+            "stage-rewards.aureliahome.example.com"
+          ]
+        },
+        {
+          "id": "3771108",
+          "name": "loyalty-rewards-app-stage",
+          "application": "Loyalty Rewards App",
+          "type": "stage",
+          "status": "ready",
+          "region": "va6",
+          "aemRelease": "2026.11.18402",
+          "authorUrl": "https://author-p51877-e3771108.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p51877-e3771108.adobeaemcloud.example.net",
+          "previewUrl": "https://preview-p51877-e3771108.adobeaemcloud.example.net",
+          "authorIpAllowlist": "corp-egress-ips",
+          "previewIpAllowlist": "none",
+          "customDomains": [
+            "stage-rewards.aureliahome.example.com"
+          ]
+        },
+        {
+          "id": "3771209",
+          "name": "loyalty-rewards-app-prod",
+          "application": "Loyalty Rewards App",
+          "type": "prod",
+          "status": "ready",
+          "region": "va7",
+          "aemRelease": "2026.10.18110",
+          "authorUrl": "https://author-p51877-e3771209.adobeaemcloud.example.net",
+          "publishUrl": "https://publish-p51877-e3771209.adobeaemcloud.example.net",
+          "previewUrl": "https://preview-p51877-e3771209.adobeaemcloud.example.net",
+          "authorIpAllowlist": "none",
+          "previewIpAllowlist": "none",
+          "customDomains": [
+            "rewards.aureliahome.example.com",
+            "rewards.lumenwear.example.com",
+            "loyalty.aurelian.example.com",
+            "uk.rewards.aureliahome.example.com"
+          ]
+        }
+      ],
+      "pipelines": [
+        {
+          "name": "product-catalog-service-prod-fullstack",
+          "type": "full-stack",
+          "target": "prod",
+          "trigger": "manual",
+          "lastExecution": {
+            "status": "FINISHED",
+            "finishedAt": "2026-11-24T21:14:00Z"
+          },
+          "codeQualityGate": "enforced"
+        },
+        {
+          "name": "product-catalog-service-stage-fullstack",
+          "type": "full-stack",
+          "target": "stage",
+          "trigger": "on-commit",
+          "lastExecution": {
+            "status": "FINISHED",
+            "finishedAt": "2026-11-29T10:02:00Z"
+          },
+          "codeQualityGate": "enforced"
+        },
+        {
+          "name": "loyalty-rewards-app-prod-fullstack",
+          "type": "full-stack",
+          "target": "prod",
+          "trigger": "manual",
+          "lastExecution": {
+            "status": "FINISHED",
+            "finishedAt": "2026-11-24T21:14:00Z"
+          },
+          "codeQualityGate": "override-allowed"
+        },
+        {
+          "name": "loyalty-rewards-app-stage-fullstack",
+          "type": "full-stack",
+          "target": "stage",
+          "trigger": "on-commit",
+          "lastExecution": {
+            "status": "FINISHED",
+            "finishedAt": "2026-11-29T10:02:00Z"
+          },
+          "codeQualityGate": "enforced"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "nexora.skill-package/v1",
+  "name": "aem-dispatcher-review",
+  "displayName": "AEM Dispatcher Security Review",
+  "version": "1.3.0",
+  "description": "Developer skill package that checks AEM dispatcher farms, CDN and WAF exports for common hardening gaps.",
+  "author": "Engineering Enablement",
+  "license": "Internal",
+  "compatibility": {
+    "platforms": [
+      "AEM 6.5",
+      "AEMaaCS"
+    ],
+    "formats": [
+      "any",
+      "txt",
+      "json",
+      "xml"
+    ]
+  },
+  "capabilities": [
+    "edge_security",
+    "control_baseline",
+    "remediation_planning"
+  ],
+  "inputs": [
+    {
+      "id": "dispatcher_config",
+      "description": "Dispatcher farm (.any) files",
+      "required": true
+    },
+    {
+      "id": "cdn_export",
+      "description": "CDN property configuration export",
+      "required": false
+    },
+    {
+      "id": "waf_export",
+      "description": "WAF policy export",
+      "required": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "DSR-01",
+      "title": "Deny-by-default filter present",
+      "severity": "high",
+      "appliesTo": "AEM 6.5",
+      "evidence": "dispatcher_config",
+      "maps": [
+        "4.1",
+        "AEM-B.1"
+      ]
+    },
+    {
+      "id": "DSR-02",
+      "title": "Administrative paths not allowed",
+      "severity": "critical",
+      "appliesTo": "AEM 6.5",
+      "evidence": "dispatcher_config",
+      "maps": [
+        "4.2",
+        "AEM-B.1",
+        "AEM-C.3"
+      ]
+    },
+    {
+      "id": "DSR-03",
+      "title": "Cache invalidation restricted",
+      "severity": "medium",
+      "appliesTo": "AEM 6.5",
+      "evidence": "dispatcher_config",
+      "maps": [
+        "4.3",
+        "AEM-B.2"
+      ]
+    },
+    {
+      "id": "DSR-04",
+      "title": "WAF in blocking mode",
+      "severity": "high",
+      "appliesTo": "All",
+      "evidence": "waf_export",
+      "maps": [
+        "3.2",
+        "AEM-D.1"
+      ]
+    },
+    {
+      "id": "DSR-05",
+      "title": "Origin protection enabled",
+      "severity": "high",
+      "appliesTo": "All",
+      "evidence": "cdn_export",
+      "maps": [
+        "3.3",
+        "AEM-D.3"
+      ]
+    },
+    {
+      "id": "DSR-06",
+      "title": "Minimum TLS 1.2",
+      "severity": "medium",
+      "appliesTo": "All",
+      "evidence": "cdn_export",
+      "maps": [
+        "5.3",
+        "AEM-D.2"
+      ]
+    }
+  ],
+  "outputs": [
+    "findings",
+    "control_evidence"
+  ],
+  "checksum": "sha256:9f2c4e7a1b3d5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8"
+}

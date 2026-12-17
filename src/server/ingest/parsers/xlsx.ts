@@ -1,7 +1,7 @@
 // XLSX parser (exceljs): every worksheet, header-row detection, row locators {sheet,row}.
 import ExcelJS from "exceljs";
 import type { Parser } from "../types";
-import { DocBuilder, cleanCell, detectHeaderRow, isBlankRow } from "./util";
+import { DocBuilder, cleanText, detectHeaderRow, isBlankRow } from "./util";
 
 const MAX_COLUMNS = 256;
 
@@ -54,8 +54,8 @@ export const parseXlsx: Parser = async (buf) => {
     ws.eachRow({ includeEmpty: false }, (row) => {
       const cells: string[] = [];
       const count = Math.min(row.cellCount, MAX_COLUMNS);
-      for (let c = 1; c <= count; c++) cells.push(cleanCell(cellToString(row.getCell(c).value)));
-      while (cells.length && !cells[cells.length - 1]) cells.pop();
+      for (let c = 1; c <= count; c++) cells.push(cleanText(cellToString(row.getCell(c).value)));
+      while (cells.length && !cells[cells.length - 1].trim()) cells.pop();
       if (cells.length === 0) return;
       maxCol = Math.max(maxCol, cells.length);
       rows.push({ number: row.number, cells });
@@ -69,7 +69,7 @@ export const parseXlsx: Parser = async (buf) => {
     const h = detectHeaderRow(grid);
     // Rows above the header (titles, notes) become paragraph segments.
     for (let i = 0; i < Math.max(h, 0); i++) {
-      const t = rows[i].cells.filter(Boolean).join(" ");
+      const t = rows[i].cells.map((c) => c.trim()).filter(Boolean).join(" ");
       b.addSegment("paragraph", { sheet: ws.name, row: rows[i].number }, t);
       if (!b.title && i === 0 && t.length < 200) b.title = t;
     }

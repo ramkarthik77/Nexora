@@ -1,0 +1,15 @@
+Service Account,Application,Purpose,Credential Type,Last Rotated,Rotation Policy,Owner,Notes
+svc-gcp-replication,Global Commerce Portal,Author to publish replication agent,Password,2026-06-30,180 days,Marcus Feld,
+svc-gcp-commerce-api,Global Commerce Portal,"Commerce engine API calls (orders, pricing)",OAuth client credentials,2026-09-01,90 days,Marcus Feld,
+svc-gcp-search-indexer,Global Commerce Portal,Push content to search index,API key,2024-12-10,90 days,Marcus Feld,Rotation overdue
+svc-beh-dam-sync,Brand Experience Hub,DAM asset sync from brand agency,SFTP key,2026-02-18,365 days,Tomasz Nowicki,
+svc-csc-crm,Customer Support Center,Case creation in CRM,OAuth client credentials,2026-10-05,90 days,Kenji Watanabe,
+svc-csc-chatbot,Customer Support Center,Chat widget backend token,API key,2025-04-22,180 days,Kenji Watanabe,
+svc-partner-erp,Partner Extranet,Price list and order sync with ERP (SOAP),Basic auth,2023-09-12,Not defined,,Legacy integration; temporary creds left in runbook: password=Sup3rS3cret! (must be rotated)
+svc-partner-sso,Partner Extranet,SAML SP signing,Certificate,2026-01-15,365 days,Identity Engineering,
+svc-ir-webcast,Investor Relations Site,Webcast provider embed token,API key,2026-08-08,180 days,Lina Haddad,
+svc-careers-ats,Careers Portal,Job feed pull from applicant tracking system,OAuth client credentials,2026-07-21,90 days,Helena Brandt,
+svc-catalog-pim-export,Product Catalog Service,Nightly PIM export to object storage,Cloud access key,2024-05-03,90 days,Rafael Moreno,Legacy key AKIAZX3EXAMPLE5Q7RT2 used by nightly export job
+svc-loyalty-points,Loyalty Rewards App,Points ledger API,mTLS certificate,2026-09-29,365 days,Chris Oyelaran,
+svc-stores-geo,Store Locator,Geocoding / maps API,API key,2025-06-02,365 days,Jonas Albrecht,
+svc-monitoring-synthetics,Global Commerce Portal,Synthetic checks login (test user),Password,2026-11-01,90 days,SRE Team,

@@ -39,7 +39,7 @@ function buildLines(items: Item[]): Line[] {
       ? cells[0].split("|").map((c) => c.trim()).filter((c, i, arr) => c !== "" || (i > 0 && i < arr.length - 1))
       : cells.map((c) => c.trim());
     const clean = finalCells.map((c) => cleanCell(c)).filter((c, i, arr) => c !== "" || arr.length > 1);
-    return { y: g[0].y, size, cells: clean, text: cleanInline(cells.join("   ")) };
+    return { y: g[0].y, size, cells: clean, text: cells.map((c) => cleanInline(c)).filter(Boolean).join("   ") };
   }).filter((l) => l.text);
 }
 
@@ -88,7 +88,7 @@ export const parsePdf: Parser = async (buf) => {
           const caption = i > 0 && lines[i - 1].cells.length === 1 && lines[i - 1].text.length < 120 ? lines[i - 1].text : `Page ${p} table ${tableNo}`;
           const header = lines[i].cells;
           const t = tableNo;
-          b.addTable(caption, header, lines.slice(i + 1, j + 1).map((l, k) => ({ locator: { page: p, table: t, row: k + 2 }, cells: l.cells })));
+          b.addTable(caption, header, lines.slice(i + 1, j + 1).map((l, k) => ({ locator: { page: p, table: t, row: k + 2 }, cells: l.cells })), "row", false);
           for (let k = i; k <= j; k++) inTable[k] = true;
           i = j + 1;
         } else i++;
@@ -114,6 +114,12 @@ export const parsePdf: Parser = async (buf) => {
     if (detectedTables) b.warn(`${detectedTables} table(s) detected heuristically from column-aligned text; verify column alignment against the source.`);
     return b.result({ pages: pdf.numPages }, "The PDF contains no extractable text (it may be a scanned image; OCR requires an approved AI provider).");
   } finally {
-    await pdf.destroy().catch(() => undefined);
+    const closable = pdf as unknown as { destroy?: () => Promise<void>; cleanup?: () => Promise<void> };
+    try {
+      if (typeof closable.destroy === "function") await closable.destroy();
+      else if (typeof closable.cleanup === "function") await closable.cleanup();
+    } catch {
+      /* best effort */
+    }
   }
 };
