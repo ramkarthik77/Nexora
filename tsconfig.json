@@ -36,12 +36,12 @@
     "tests/**/*.ts",
     ".next/types/**/*.ts",
     "vitest.config.ts",
-    "playwright.config.ts",
-    ".next-lead/types/**/*.ts",
-    ".next-lead/dev/types/**/*.ts"
+    "playwright.config.ts"
   ],
   "exclude": [
     "node_modules",
-    "legacy"
+    "legacy",
+    ".next-*",
+    "var"
   ]
 }
