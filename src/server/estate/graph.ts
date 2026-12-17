@@ -1,6 +1,7 @@
+import { computeBlastRadius } from "../response/blast-radius";
 import { HttpError } from "../auth";
 import { one, q } from "../db";
-import { COVERED_SQL, OPEN_FINDING_SQL, PROVIDER_REL_TYPES, isOwnershipRel, isUuid, requireUuid } from "./common";
+import { COVERED_SQL, OPEN_FINDING_SQL, isOwnershipRel, isUuid, requireUuid } from "./common";
 
 export interface GraphNode {
   id: string; type: string; name: string; category: string; verificationStatus: string;
@@ -126,44 +127,21 @@ export async function expandSet(workspaceId: string, rawIds: string[]): Promise<
 }
 
 /**
- * Downstream dependents of an entity (incident blast radius): everything that transitively depends on it.
- * Ownership edges are not dependencies. For provider-style edges (dispatcher --serves--> website) the
- * target depends on the source; otherwise the source depends on the target (website --served_by--> dispatcher).
+ * Downstream dependents of an entity (graph "Incident blast radius" perspective). Delegates to the single shared
+ * impact engine (src/server/response/blast-radius.ts) so the graph, Investigations, Ask STRATUM and reports always agree.
  */
 export async function downstreamDependents(workspaceId: string, id: string, maxDepth = 6) {
   requireUuid(id, "Entity");
-  const root = await one(`select id, name, type from entities where id = $1 and workspace_id = $2`, [id, workspaceId]);
-  if (!root) throw new HttpError(404, "Entity not found.");
-  const via = new Map<string, { from: string; edgeId: string; depth: number }>();
-  via.set(id, { from: "", edgeId: "", depth: 0 });
-  let frontier = [id];
-  const edgeIds = new Set<string>();
-  for (let d = 1; d <= maxDepth && frontier.length && via.size < 3000; d++) {
-    const rows = await q(`select id, source_id, target_id, type, state from relationships where workspace_id = $1 and state <> 'stale' and (source_id = any($2::uuid[]) or target_id = any($2::uuid[]))`, [workspaceId, frontier]);
-    const set = new Set(frontier);
-    const next: string[] = [];
-    for (const r of rows) {
-      if (isOwnershipRel(r.type)) continue;
-      const provider = PROVIDER_REL_TYPES.has(r.type);
-      // dependent = the side that depends on the frontier node
-      let dependent: string | null = null; let dependency: string | null = null;
-      if (provider && set.has(r.source_id)) { dependent = r.target_id; dependency = r.source_id; }
-      else if (!provider && set.has(r.target_id)) { dependent = r.source_id; dependency = r.target_id; }
-      if (!dependent || !dependency) continue;
-      edgeIds.add(r.id);
-      if (!via.has(dependent)) { via.set(dependent, { from: dependency, edgeId: r.id, depth: d }); next.push(dependent); }
-    }
-    frontier = next;
-  }
-  via.delete(id);
-  const affectedIds = [...via.keys()];
-  const meta = affectedIds.length ? await q(`select id, type, name from entities where workspace_id = $1 and id = any($2::uuid[])`, [workspaceId, affectedIds]) : [];
+  const br = await computeBlastRadius(workspaceId, id, "unavailable");
+  const affected = br.affected.filter((a) => a.depth <= maxDepth);
   const byType: Record<string, number> = {};
-  for (const m of meta) byType[m.type] = (byType[m.type] ?? 0) + 1;
+  for (const a of affected) byType[a.type] = (byType[a.type] ?? 0) + 1;
+  const edgeIds = new Set<string>();
+  for (const a of affected) for (const e of a.pathEdges) edgeIds.add(e);
   return {
-    root: { id: root.id, name: root.name, type: root.type },
-    affected: meta.map((m: any) => ({ id: m.id, type: m.type, name: m.name, depth: via.get(m.id)!.depth, via: via.get(m.id)!.from, edgeId: via.get(m.id)!.edgeId })),
-    edgeIds: [...edgeIds], byType,
+    root: { id: br.target.id, name: br.target.name, type: br.target.type },
+    affected: affected.map((a) => ({ id: a.id, type: a.type, name: a.name, depth: a.depth, impact: a.impact, via: a.pathNodes[a.pathNodes.length - 2] ?? br.target.id, edgeId: a.pathEdges[a.pathEdges.length - 1] ?? "" })),
+    edgeIds: [...edgeIds], byType, counts: br.counts, headline: br.headline,
   };
 }
 

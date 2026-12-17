@@ -183,7 +183,10 @@ describe("graph (/api/graph)", () => {
     expect(ids).not.toContain(E.cdn);   // the dispatcher depends on the CDN, not the reverse
     expect(ids).not.toContain(E.owner);
     expect(ids).not.toContain(E.cert);  // a certificate does not depend on the dispatcher
-    expect(b.affected.find((a) => a.id === E.app2)!.via).toBe(E.web2); // stale app2 -> dispatcher edge is ignored
+    // Unified impact engine: anything reached through non-confirmed (inferred/stale/unknown) links is only "potential".
+    expect(b.affected.find((a) => a.id === E.web1)!.impact).toBe("confirmed");
+    expect(b.affected.find((a) => a.id === E.web2)!.impact).toBe("potential");
+    expect(b.affected.find((a) => a.id === E.app2)!.impact).toBe("potential");
   });
 
   it("rejects other-tenant focus", async () => {
