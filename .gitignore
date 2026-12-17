@@ -10,3 +10,4 @@ playwright-report/
 var/
 coverage/
 .next-*/
+test-results-worker.log
