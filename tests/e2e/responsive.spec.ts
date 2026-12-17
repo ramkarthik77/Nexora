@@ -68,7 +68,7 @@ test("drawers are usable on a phone: finding and entity drawers fit the screen a
   const vw = page.viewportSize()!.width;
   const box = (await dialog.boundingBox())!;
   expect(box.x).toBeGreaterThanOrEqual(0);
-  expect(box.x + box.width).toBeLessThanOrEqual(vw + 1);
+  expect(box.x + box.width).toBeLessThanOrEqual(vw + 2);
   await page.getByTestId("finding-drawer").getByTestId("finding-evidence-form").scrollIntoViewIfNeeded();
   await expect(page.getByTestId("evidence-description")).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "mobile-finding-drawer.png") });

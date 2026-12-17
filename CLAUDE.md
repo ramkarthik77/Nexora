@@ -41,5 +41,5 @@ npm run dev  /  npm run worker             # web on :3000, background worker
 npm run typecheck && npm test && npm run build
 npm run test:e2e                           # Playwright (starts web + worker itself)
 ```
-Demo users: admin@ / analyst@ / viewer@nexora.local, password `nexora-demo-2027` (override with NEXORA_DEMO_PASSWORD).
+Demo users: admin@ / analyst@ / viewer@stratum.local, password `nexora-demo-2027` (override with NEXORA_DEMO_PASSWORD).
 When running a second dev server concurrently, set `NEXT_DIST_DIR=.next-<name>` and a different port.

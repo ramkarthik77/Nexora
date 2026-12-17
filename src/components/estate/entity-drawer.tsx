@@ -24,7 +24,7 @@ interface Detail {
   observations: { contract: string; observed: Record<string, unknown>; observedAt: string }[];
 }
 
-export function askNexora(question: string, context?: Record<string, unknown>) {
+export function askStratum(question: string, context?: Record<string, unknown>) {
   window.dispatchEvent(new CustomEvent("nexora:ask", { detail: { question, context } }));
 }
 
@@ -45,7 +45,7 @@ export function EntityDrawer({ entityId, onClose, onSelectEntity }: { entityId: 
         <div className="flex flex-wrap gap-2">
           <Button asChild size="sm" variant="primary" data-testid="entity-open-graph"><Link href={`/estate/graph?focus=${e.id}`}><Share2 />Open in graph</Link></Button>
           <Button asChild size="sm" data-testid="entity-investigate"><Link href={`/response/investigations?target=${e.id}`}><Siren />Investigate impact</Link></Button>
-          <Button size="sm" variant="ghost" onClick={() => askNexora(`What do we know about ${e.name}, and what are its risks?`, { entityId: e.id, entityName: e.name, entityType: e.type })}><Sparkles className="text-accent" />Ask STRATUM</Button>
+          <Button size="sm" variant="ghost" onClick={() => askStratum(`What do we know about ${e.name}, and what are its risks?`, { entityId: e.id, entityName: e.name, entityType: e.type })}><Sparkles className="text-accent" />Ask STRATUM</Button>
         </div>
       )}>
       <div data-testid="entity-drawer">

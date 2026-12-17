@@ -1,4 +1,4 @@
--- Nexora core schema. PostgreSQL is the authoritative store; the graph is a projection
+-- STRATUM core schema. PostgreSQL is the authoritative store; the graph is a projection
 -- of the relationships table. Every workspace-owned table carries workspace_id for isolation.
 
 create extension if not exists pgcrypto;

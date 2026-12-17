@@ -20,12 +20,12 @@ export function LoginForm({ next }: { next: string }) {
   return (
     <form onSubmit={submit} className="rounded-xl border border-border bg-panel p-5 shadow-sm">
       <div className="space-y-3">
-        <div><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" autoComplete="username" required defaultValue="admin@nexora.local" /></div>
+        <div><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" autoComplete="username" required defaultValue="admin@stratum.local" /></div>
         <div><Label htmlFor="password">Password</Label><Input id="password" name="password" type="password" autoComplete="current-password" required /></div>
       </div>
       {error && <p role="alert" className="mt-3 text-sm text-critical">{error}</p>}
       <Button type="submit" variant="primary" className="mt-4 w-full" disabled={busy}>{busy && <Loader2 className="animate-spin" />}Sign in</Button>
-      <p className="mt-3 text-xs text-fg-subtle">Demo accounts: admin@, analyst@, viewer@nexora.local — password from the README.</p>
+      <p className="mt-3 text-xs text-fg-subtle">Demo accounts: admin@, analyst@, viewer@stratum.local — password from the README.</p>
     </form>
   );
 }

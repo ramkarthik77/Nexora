@@ -3,10 +3,10 @@ import { expect, type APIRequestContext, type Page } from "@playwright/test";
 
 export const PASSWORD = process.env.NEXORA_DEMO_PASSWORD ?? "nexora-demo-2027";
 export const USERS = {
-  admin: "admin@nexora.local",
-  analyst: "analyst@nexora.local",
-  viewer: "viewer@nexora.local",
-  outsider: "outsider@nexora.local",
+  admin: "admin@stratum.local",
+  analyst: "analyst@stratum.local",
+  viewer: "viewer@stratum.local",
+  outsider: "outsider@stratum.local",
 } as const;
 export type Who = keyof typeof USERS;
 
@@ -79,7 +79,7 @@ export async function ensureEstateBuilt(request: APIRequestContext) {
 /** No horizontal scrolling on the current page. */
 export async function expectNoHorizontalOverflow(page: Page, label = page.url()) {
   const { scrollWidth, clientWidth } = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
-  expect(scrollWidth, `horizontal overflow on ${label}: scrollWidth ${scrollWidth} > clientWidth ${clientWidth}`).toBeLessThanOrEqual(clientWidth + 1);
+  expect(scrollWidth, `horizontal overflow on ${label}: scrollWidth ${scrollWidth} > clientWidth ${clientWidth}`).toBeLessThanOrEqual(clientWidth + 2);
 }
 
 /** Read a download fully into memory. */

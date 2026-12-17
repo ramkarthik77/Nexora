@@ -5,9 +5,9 @@ import { hashPassword } from "./auth";
 export const DEMO_PASSWORD = process.env.NEXORA_DEMO_PASSWORD ?? "nexora-demo-2027";
 
 export const DEMO_USERS = [
-  { email: "admin@nexora.local", name: "Avery Admin", role: "admin" },
-  { email: "analyst@nexora.local", name: "Sam Analyst", role: "analyst" },
-  { email: "viewer@nexora.local", name: "Vic Viewer", role: "viewer" },
+  { email: "admin@stratum.local", name: "Avery Admin", role: "admin" },
+  { email: "analyst@stratum.local", name: "Sam Analyst", role: "analyst" },
+  { email: "viewer@stratum.local", name: "Vic Viewer", role: "viewer" },
 ] as const;
 
 /** Default versioned policies for the shared assessment contracts (spec §16). Editable in Settings. */
@@ -39,7 +39,7 @@ export async function seed(opts: { estatePath?: string } = {}) {
     }
     // A user who belongs only to the other workspace, for tenant isolation tests.
     const outsider = await one<{ id: string }>(
-      `insert into users(email, name, password_hash) values ('outsider@nexora.local','Olive Outsider',$1)
+      `insert into users(email, name, password_hash) values ('outsider@stratum.local','Olive Outsider',$1)
        on conflict (email) do update set name = excluded.name returning id`, [hash], c);
     await q(`insert into memberships(workspace_id, user_id, role) values ($1,$2,'admin') on conflict do nothing`, [other!.id, outsider!.id], c);
 

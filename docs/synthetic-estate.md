@@ -1,9 +1,9 @@
 # Synthetic estates
 
-Nexora is demonstrated and tested against two **entirely fictitious** document estates. They are written by a
+STRATUM is demonstrated and tested against two **entirely fictitious** document estates. They are written by a
 deterministic generator. All companies, people, domains (`*.example.com/.net/.org`), IP addresses, BAIDs and
 credentials are invented. The documents look like real enterprise exports, with varied header wording, title
-rows and inconsistent identifiers. They follow no Nexora-specific template, so the extraction engine has to work
+rows and inconsistent identifiers. They follow no STRATUM-specific template, so the extraction engine has to work
 from table headers and prose.
 
 ```

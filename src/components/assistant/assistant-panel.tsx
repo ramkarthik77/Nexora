@@ -234,4 +234,3 @@ function AssistantPanel({ onClose, seed }: { onClose: () => void; seed: { detail
 export function askStratum(detail: AskDetail = {}) {
   window.dispatchEvent(new CustomEvent(ASK_EVENT, { detail }));
 }
-export const askNexora = askStratum;

@@ -1,4 +1,4 @@
-// Secret redaction. Document content is untrusted and may contain credentials; Nexora must never retain
+// Secret redaction. Document content is untrusted and may contain credentials; STRATUM must never retain
 // credential values (spec §21). Every segment, table cell and text body passes through redact() before it is
 // stored. Only a marker "[REDACTED:<type>]" and the type are kept — never the value, a hash of it, or a prefix.
 import type { ParsedDocument } from "../ingest/types";

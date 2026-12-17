@@ -15,7 +15,7 @@ npm run db:migrate && npm run estate:generate && npm run db:seed
 npm run dev                     # terminal 1 → http://localhost:3000
 npm run worker                  # terminal 2 (runs the pipeline in the background)
 ```
-Sign in: `admin@nexora.local` / `nexora-demo-2027` (also analyst@, viewer@). Then **Overview → Build Intelligence → Start**.
+Sign in: `admin@stratum.local` / `nexora-demo-2027` (also analyst@, viewer@). Then **Overview → Build Intelligence → Start**.
 Or, without the UI: `npm run build-intelligence`.
 
 Docker alternative: `docker compose up --build` → http://localhost:3000.
