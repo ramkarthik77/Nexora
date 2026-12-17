@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: 0 0% 99%;
+  --bg-subtle: 220 14% 97%;
+  --panel: 0 0% 100%;
+  --panel-raised: 0 0% 100%;
+  --border: 220 13% 90%;
+  --border-strong: 220 12% 82%;
+  --fg: 222 28% 12%;
+  --fg-muted: 220 9% 40%;
+  --fg-subtle: 220 8% 54%;
+  --accent: 243 75% 59%;
+  --accent-fg: 0 0% 100%;
+  --accent-soft: 243 90% 96%;
+  --ring: 243 75% 59%;
+  --critical: 350 78% 50%;
+  --high: 18 90% 50%;
+  --medium: 38 92% 45%;
+  --low: 199 80% 42%;
+  --info: 220 9% 50%;
+  --ok: 152 60% 36%;
+  --shadow: 220 30% 20%;
+}
+.dark {
+  --bg: 228 18% 6%;
+  --bg-subtle: 228 16% 8%;
+  --panel: 228 16% 9%;
+  --panel-raised: 228 15% 12%;
+  --border: 228 12% 17%;
+  --border-strong: 228 11% 25%;
+  --fg: 220 20% 94%;
+  --fg-muted: 220 10% 66%;
+  --fg-subtle: 220 8% 52%;
+  --accent: 243 90% 70%;
+  --accent-fg: 228 30% 8%;
+  --accent-soft: 243 40% 18%;
+  --ring: 243 90% 70%;
+  --critical: 350 85% 63%;
+  --high: 22 92% 60%;
+  --medium: 40 92% 56%;
+  --low: 199 85% 60%;
+  --info: 220 10% 62%;
+  --ok: 152 55% 50%;
+  --shadow: 0 0% 0%;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-bg: hsl(var(--bg));
+  --color-bg-subtle: hsl(var(--bg-subtle));
+  --color-panel: hsl(var(--panel));
+  --color-panel-raised: hsl(var(--panel-raised));
+  --color-border: hsl(var(--border));
+  --color-border-strong: hsl(var(--border-strong));
+  --color-fg: hsl(var(--fg));
+  --color-fg-muted: hsl(var(--fg-muted));
+  --color-fg-subtle: hsl(var(--fg-subtle));
+  --color-accent: hsl(var(--accent));
+  --color-accent-fg: hsl(var(--accent-fg));
+  --color-accent-soft: hsl(var(--accent-soft));
+  --color-ring: hsl(var(--ring));
+  --color-critical: hsl(var(--critical));
+  --color-high: hsl(var(--high));
+  --color-medium: hsl(var(--medium));
+  --color-low: hsl(var(--low));
+  --color-info: hsl(var(--info));
+  --color-ok: hsl(var(--ok));
+}
+
+html, body { height: 100%; }
+body {
+  background: hsl(var(--bg));
+  color: hsl(var(--fg));
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+* { border-color: hsl(var(--border)); }
+:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-radius: 4px; }
+::selection { background: hsl(var(--accent) / 0.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, hsl(var(--border) / .5) 0%, hsl(var(--border)) 50%, hsl(var(--border) / .5) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.scrollbar-thin { scrollbar-width: thin; }
+@keyframes drawer-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
