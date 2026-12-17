@@ -1,0 +1,11 @@
+node_modules
+.next
+.next-*
+test-results
+playwright-report
+var
+.git
+legacy
+estate
+estate-unseen
+.env
