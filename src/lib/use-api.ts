@@ -12,7 +12,8 @@ export async function api<T = any>(url: string, init?: RequestInit & { json?: un
   });
   const text = await res.text();
   let data: any = null;
-  try { data = text ? JSON.parse(text) : null; } catch { data = { error: text }; }
+  // Non-JSON bodies (e.g. an HTML 404 page) are never surfaced verbatim as an error message.
+  try { data = text ? JSON.parse(text) : null; } catch { data = res.ok ? { error: text } : { error: res.status === 404 ? "This service is not available (404). It may not be installed yet — try again shortly." : `Request failed (${res.status})` }; }
   if (!res.ok) {
     if (res.status === 401 && typeof window !== "undefined") window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;
     throw new ApiError(res.status, data?.error ?? `Request failed (${res.status})`, data?.details);
